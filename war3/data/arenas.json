@@ -1,0 +1,30 @@
+{
+  "_note": "Placeholder palettes drawn in code until Codex delivers the real layered stages (BRIEF 02, assets/arenas/<id>/). Names are canon locations; no signs or logos.",
+  "arenas": [
+    {
+      "id": "hall", "name": "האולם", "sub": "WAR TLV · שנות ה-80",
+      "sky": ["#0d0805", "#3a2418"], "light": "#f0a24a", "lamp": "#ffe0b0", "crowd": "#1c120b",
+      "floor": "#4a3424", "seam": "#2a1c12", "pool": "#f0a24a", "flash": true
+    },
+    {
+      "id": "mesila", "name": "פארק המסילה", "sub": "לילה · מסלול הרכבת הישן",
+      "sky": ["#05080d", "#1b2a33"], "light": "#ffd27a", "lamp": "#fff1c4", "crowd": "#0a1210",
+      "floor": "#2f3a2c", "seam": "#1a2219", "pool": "#ffd27a", "flash": false, "string": true
+    },
+    {
+      "id": "romano", "name": "בית רומנו", "sub": "חצר · בטון וצמחייה",
+      "sky": ["#0e0707", "#3b1f1a"], "light": "#ff8a5c", "lamp": "#ffd0b8", "crowd": "#1a0f0d",
+      "floor": "#5a4136", "seam": "#33241d", "pool": "#ff8a5c", "flash": false, "string": true
+    },
+    {
+      "id": "bar6", "name": "הבר 6", "sub": "דרום העיר · ניאון אדום",
+      "sky": ["#0a0304", "#3a0d12"], "light": "#ff2a3c", "lamp": "#ff9aa4", "crowd": "#150608",
+      "floor": "#3a3332", "seam": "#1f1a1a", "pool": "#ff2a3c", "flash": false
+    },
+    {
+      "id": "kuli", "name": "כולי עלמה", "sub": "מרתף · מוזיקה עד הבוקר",
+      "sky": ["#06040c", "#24163a"], "light": "#b46bff", "lamp": "#e2c8ff", "crowd": "#0d0915",
+      "floor": "#2c2636", "seam": "#18141f", "pool": "#5fe0d0", "flash": false
+    }
+  ]
+}

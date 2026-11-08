@@ -1,0 +1,213 @@
+{
+ "source": "big-season-poster/cards/roster.json (canon, 21.09.2026)",
+ "note": "playable = has fighter data + frames. Order = select grid order.",
+ "fighters": [
+  {
+   "id": "bigcom",
+   "name": "BIG.COM",
+   "nameEn": "BIG.COM",
+   "role": "היל תל-אביבי · מנהל-על",
+   "roleEn": "TEL AVIV HEEL",
+   "color": "#1565c0",
+   "playable": true,
+   "quotes": [
+    "הבן אדם הכי טוב שלך? הוא שלי עכשיו.",
+    "ערב טוב לכל הקהל הבינוני פה."
+   ],
+   "peakEmotion": "ניצחון זחוח — צחוק היל, ראש אחורה, בוז לקהל. כעס שקט ושולט, לא צרחה."
+  },
+  {
+   "id": "referee",
+   "name": "השופט",
+   "nameEn": "THE REFEREE",
+   "role": "המאכף השקט",
+   "roleEn": "SILENT ENFORCER",
+   "color": "#9aa0aa",
+   "playable": true,
+   "quotes": [],
+   "peakEmotion": "איום שקט. הוא כמעט לא מדבר — הפה נשאר סגור. מבט קר, נוכחות פיזית. אסור שיצעק."
+  },
+  {
+   "id": "boxman",
+   "name": "הבוקסמן",
+   "nameEn": "T.M.R",
+   "role": "האלוף",
+   "roleEn": "THE CHAMPION",
+   "color": "#ffcc00",
+   "playable": true,
+   "quotes": [
+    "הוא חזק ואלים.",
+    "יש לך הרבה אומץ, ילד."
+   ],
+   "peakEmotion": "שאגת אלוף מלאה, פה פתוח, החגורה מורמת. הוא כן צועק."
+  },
+  {
+   "id": "yashar",
+   "name": "ישר",
+   "nameEn": "YASHAR",
+   "role": "הפתרון · הבוגד",
+   "roleEn": "THE SOLUTION",
+   "color": "#00e676",
+   "playable": true,
+   "quotes": [
+    "מנועים וSמים",
+    "מייק תל אביב סטרייט אגיין"
+   ],
+   "peakEmotion": "סיפוק קר רגע אחרי הבגידה. דומיננטיות שקטה, לא התלהבות."
+  },
+  {
+   "id": "icon",
+   "name": "האייקון",
+   "nameEn": "THE ICON",
+   "role": "אקרובט אווירי",
+   "roleEn": "HIGH-FLYER",
+   "color": "#e040fb",
+   "playable": true,
+   "quotes": [
+    "היא כה לא נגישה.",
+    "אני האייקון, ואני אלמד אותך על חוכמת העיר."
+   ],
+   "peakEmotion": "WOOO תיאטרלי מלא — פה פתוח, ידיים פרושות, ראש אחורה. הכי ראוותני בסט."
+  },
+  {
+   "id": "alterego",
+   "name": "אלטר איגו",
+   "nameEn": "ALTER EGO",
+   "role": "המפיקה הראשית",
+   "roleEn": "HEAD PRODUCER",
+   "color": "#8d8d8d",
+   "playable": false,
+   "quotes": [
+    "יום הפקה מבוזבז בגללכם. לכו הביתה.",
+    "תראו מי זאת. כל סמרטוט חושבת שהיא וילון."
+   ],
+   "peakEmotion": "מפיקה מתוסכלת — עיניים מתגלגלות, יד מונפת, יום עבודה שנהרס. לא זעם, עצבים."
+  },
+  {
+   "id": "announcer",
+   "name": "המגיש",
+   "nameEn": "THE ANNOUNCER",
+   "role": "קריין במה · פרשן",
+   "roleEn": "RING ANNOUNCER",
+   "color": "#c9a227",
+   "playable": false,
+   "quotes": [
+    "זה לא הולך להיגמר טוב... שמישהו יעצור את זה!",
+    "שלום רב למי שהצטרף אלינו עכשיו! הלילה הזה נכנס להיסטוריה!"
+   ],
+   "peakEmotion": "באמצע הכרזה גדולה — פה פתוח, מיקרופון מורם, דרמה של במה."
+  },
+  {
+   "id": "frisbee",
+   "name": "טומי פריזבי",
+   "nameEn": "FRISBEE",
+   "role": "האאוטסיידר",
+   "roleEn": "THE OUTSIDER",
+   "color": "#2fa84f",
+   "playable": true,
+   "quotes": [
+    "הרבה זמן לא הרמתי יד על אישה.",
+    "אי אפשר להפיל אותי!"
+   ],
+   "peakEmotion": "עליצות מטורפת — עיניים פעורות, כמעט מבסוט מעצמו. האיום נשמע כמו בשורה משמחת. אסור שאגת נבל."
+  },
+  {
+   "id": "smolkatom",
+   "name": "שמאל כתום",
+   "nameEn": "",
+   "role": "מנהל מתאבקים",
+   "roleEn": "THE MANAGER",
+   "color": "#ff6a00",
+   "playable": false,
+   "quotes": [
+    "תתפסו את המנהל המזויף הזה!",
+    "זה שאני כתום לא אומר שאני חריג. אני כמו כולם."
+   ],
+   "peakEmotion": "זעם חרדתי ומהיר — אצבע מאשימה, קצר נשימה, זחוח ועדיין משוכנע שהוא צודק."
+  },
+  {
+   "id": "sunset",
+   "name": "שקיעה מתוקה",
+   "nameEn": "SWEET SUNSET",
+   "role": "המתאבקת הממוסכת",
+   "roleEn": "THE MASKED ONE",
+   "color": "#d42a2a",
+   "playable": false,
+   "quotes": [
+    "זה הסוף שלך, מתוק שלי.",
+    "אני שוברת אותך, מאמי."
+   ],
+   "peakEmotion": "המתיקות היא האיום — חיוך מתוק ומבט קטלני. היא לא צועקת. אסור פה פעור."
+  },
+  {
+   "id": "dex",
+   "name": "דקס",
+   "nameEn": "EL BASSET FURIOSO",
+   "role": "הלוצ'ידוג",
+   "roleEn": "THE LUCHIDOG",
+   "color": "#c0392b",
+   "playable": false,
+   "quotes": [
+    "הייתי הכלב של הבר.",
+    "באותו לילה נולד הלוצ'דור הכי קשוח בתל אביב."
+   ],
+   "peakEmotion": "אל באסט פוריוסו במלוא הזעם — יללה/שאגה, רתמה, הגוף כולו בתנועה. הניגוד לכלב העצוב."
+  },
+  {
+   "id": "schnitzel",
+   "name": "שניצל נא*י",
+   "nameEn": "",
+   "role": "השף הקשוח",
+   "roleEn": "THE SILENT HEEL",
+   "color": "#b87333",
+   "playable": false,
+   "quotes": [
+    "תמשיכו לעמוד בתור.",
+    "המטבח נסגר."
+   ],
+   "peakEmotion": "בוז שקט. ההיל היחיד שלא צועק — כל הרוסטר צועק, הוא לא. הפה נשאר סגור."
+  },
+  {
+   "id": "seagull",
+   "name": "איש השחף",
+   "nameEn": "",
+   "role": "דייג · מסעדן · מארח",
+   "roleEn": "THE HOST",
+   "color": "#e8a71c",
+   "playable": false,
+   "quotes": [
+    "מי רוצה שיפוד?!",
+    "שיפוד הדג המהלך."
+   ],
+   "peakEmotion": "חגיגה, לא תוקפנות — שיפוד מורם, הזמנה לקהל. חם ורגוע גם באולם שואג."
+  },
+  {
+   "id": "maksim",
+   "name": "סופר מקסים",
+   "nameEn": "",
+   "role": "המאבטח",
+   "roleEn": "HEAD OF SECURITY",
+   "color": "#6b7580",
+   "playable": false,
+   "quotes": [
+    "ביג אמר שלא.",
+    "לא כדאי."
+   ],
+   "peakEmotion": "ענק שמנסה להיראות מאיים ונכשל — מבט קשוח עם רכות שמבצבצת. מתנצל בעיניים."
+  },
+  {
+   "id": "giagia",
+   "name": "גיאגיא",
+   "nameEn": "",
+   "role": "הופעת אורח מיוחדת",
+   "roleEn": "SPECIAL GUEST",
+   "color": "#e85d9e",
+   "playable": false,
+   "quotes": [
+    "מרגיש טוב אחושמו*ה",
+    "היי, אני מנגן בלבונטין. תבוא, יהיה קיפוד."
+   ],
+   "peakEmotion": "שמחה טהורה — שני מקלות באוויר, חיוך רחב, הרגע הכי מבסוט בסט."
+  }
+ ]
+}
