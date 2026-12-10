@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 (function(){var h=document.documentElement;h.className+=' js';
-  try{if(localStorage.getItem('portfolio_lang')==='en')h.className+=' lang-en';}catch(e){}
+  try{if(/[?&]lang=en\b|#en$/.test(location.search+location.hash)||localStorage.getItem('portfolio_lang')==='en')h.className+=' lang-en';}catch(e){}
   if(/[?&]review\b/.test(location.search))h.className+=' review';})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
