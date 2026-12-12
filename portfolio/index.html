@@ -1549,15 +1549,12 @@ h3.sub{font-family:var(--he);font-weight:700;font-size:clamp(36px,3.4vw,52px);li
           <a href="tel:+972548036035">054-8036035</a>
         </div>
       </div>
-      <form class="cform" id="CFORM" action="https://formsubmit.co/ajax/liorpeled93@gmail.com" method="POST" novalidate>
+      <form class="cform" id="CFORM" action="mailto:liorpeled93@gmail.com" method="POST" novalidate>
         <input type="text" name="_honey" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="_subject" value="הודעה חדשה מהפורטפוליו · New portfolio message">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
         <label for="CF_NAME"><span data-l="he">שם</span><span data-l="en">Name</span></label>
         <input type="text" name="name" id="CF_NAME" autocomplete="name" data-ph-he="השם שלך" data-ph-en="Your name">
         <label for="CF_EMAIL"><span data-l="he">אימייל לחזרה</span><span data-l="en">Email to reply</span></label>
-        <input type="email" name="email" id="CF_EMAIL" required autocomplete="email" placeholder="you@example.com">
+        <input type="email" name="email" id="CF_EMAIL" autocomplete="email" placeholder="you@example.com">
         <label for="CF_MESSAGE"><span data-l="he">הודעה</span><span data-l="en">Message</span></label>
         <textarea name="message" id="CF_MESSAGE" required data-ph-he="פרויקט? תפקיד? ספר/י לי." data-ph-en="A project? A role? Tell me."></textarea>
         <button type="submit" class="cf-submit"><span data-l="he">שליחה</span><span data-l="en">Send</span></button>
@@ -1679,13 +1676,11 @@ var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matc
   function say(t,c){msg.textContent=t;msg.className='cf-msg'+(c?' '+c:'');}
   form.addEventListener('submit',function(e){
     e.preventDefault(); if(form.querySelector('.cf-hp').value)return;
-    btn.disabled=true; say(en()?'Sending…':'שולח…');
-    var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},20000);
-    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form),signal:ac?ac.signal:undefined})
-      .then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(){say(en()?'Thanks, message sent.':'תודה, ההודעה נשלחה.','ok');form.reset();})
-      .catch(function(){say(en()?'Something went wrong. Email me directly.':'משהו השתבש. אפשר לשלוח לי מייל ישירות.','err');})
-      .finally(function(){clearTimeout(tm);btn.disabled=false;});
+    var nm=document.getElementById('CF_NAME').value.trim(),em=document.getElementById('CF_EMAIL').value.trim(),tx=document.getElementById('CF_MESSAGE').value.trim();
+    if(!tx){say(en()?'Write a short message first.':'צריך לכתוב הודעה קצרה.','err');return;}
+    var body=tx+'\n\n'+(nm?nm+'\n':'')+(em?em:'');
+    location.href='mailto:liorpeled93@gmail.com?subject='+encodeURIComponent((en()?'From the portfolio':'מהפורטפוליו')+(nm?' · '+nm:''))+'&body='+encodeURIComponent(body);
+    say(en()?'Your mail app should open with the message ready. If it didn\'t, copy my email above.':'אמורה להיפתח תוכנת המייל עם ההודעה מוכנה. אם היא לא נפתחה, אפשר להעתיק את המייל למעלה.','ok');
   });
 })();
 
