@@ -1680,11 +1680,12 @@ var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matc
   form.addEventListener('submit',function(e){
     e.preventDefault(); if(form.querySelector('.cf-hp').value)return;
     btn.disabled=true; say(en()?'Sending…':'שולח…');
-    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+    var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},20000);
+    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form),signal:ac?ac.signal:undefined})
       .then(function(r){if(!r.ok)throw 0;return r.json();})
       .then(function(){say(en()?'Thanks, message sent.':'תודה, ההודעה נשלחה.','ok');form.reset();})
       .catch(function(){say(en()?'Something went wrong. Email me directly.':'משהו השתבש. אפשר לשלוח לי מייל ישירות.','err');})
-      .finally(function(){btn.disabled=false;});
+      .finally(function(){clearTimeout(tm);btn.disabled=false;});
   });
 })();
 
