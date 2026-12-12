@@ -1682,8 +1682,8 @@ var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matc
     btn.disabled=true; say(en()?'Sending…':'שולח…');
     fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
       .then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(){say(en()?'Thanks — message sent.':'תודה, ההודעה נשלחה.','ok');form.reset();})
-      .catch(function(){say(en()?'Something went wrong — email me directly.':'משהו השתבש. אפשר לשלוח לי מייל ישירות.','err');})
+      .then(function(){say(en()?'Thanks, message sent.':'תודה, ההודעה נשלחה.','ok');form.reset();})
+      .catch(function(){say(en()?'Something went wrong. Email me directly.':'משהו השתבש. אפשר לשלוח לי מייל ישירות.','err');})
       .finally(function(){btn.disabled=false;});
   });
 })();
@@ -1749,7 +1749,7 @@ document.querySelectorAll('video.zoom[data-full]').forEach(function(v){
 /* copy email */
 (function(){var b=document.getElementById('COPYMAIL');if(!b)return;
   b.addEventListener('click',function(){var t='liorpeled93@gmail.com',lab=b.querySelector('.cm-l');
-    function done(ok){lab.textContent=ok?(document.documentElement.classList.contains('lang-en')?'Copied':'הועתק'):t;setTimeout(function(){lab.textContent=document.documentElement.classList.contains('lang-en')?'Copy email':'העתקת המייל';},1800);}
+    function done(ok){var keep=lab.innerHTML;lab.textContent=ok?(document.documentElement.classList.contains('lang-en')?'Copied':'הועתק'):t;setTimeout(function(){lab.innerHTML=keep;},1800);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}else done(false);
   });})();
 
