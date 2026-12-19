@@ -172,7 +172,7 @@ footer{text-align:center;font-size:13px;opacity:.5;margin-top:44px}
 <main class="wrap">
   <section id="hero">
     <div class="foot" id="vidBox">
-      <video id="vid" src="trailer.mp4" poster="trailer-poster.jpg" playsinline muted autoplay preload="auto"></video>
+      <video id="vid" src="trailer.mp4" poster="trailer-poster.jpg" playsinline preload="auto"></video>
       <button class="vbtn" id="vidBtn"></button>
     </div>
     <div class="lt bleed">
@@ -323,7 +323,7 @@ footer{text-align:center;font-size:13px;opacity:.5;margin-top:44px}
         <div class="ht"><em>${t("here")}:</em> ${esc(L.here)}</div><div class="ht"><em>${t("there")}:</em> ${esc(L.there)}</div></div>
       <div class="z z3"><div class="vit"><span><b>${c.hp}</b>${t("hp")}</span><span><b>${c.ac}</b>${t("ac")}</span><span><b>${c.speed}</b>${t("speed")}</span></div><div class="ab">${t("abil").map((a, k) => { const v = c.stats[k], hi = v === Math.max(...c.stats);
           return `<span class="${hi ? "hi" : ""}">${a}</span><i><s style="width:${Math.round(v / 20 * 100)}%"></s></i><span class="${hi ? "hi" : ""}">${v}</span>`; }).join("")}</div></div>
-      <div class="z z4"><div class="trait">${esc(L.trait)}</div><div class="nis">${t("nissim")} ${esc(L.nissim)}</div></div>${bot}`;
+      <div class="z z4"><div class="trait">${esc(L.trait)}</div></div>${bot}`;
     $("vLt").innerHTML = `<div class="nm">${esc(L.name)}</div><div class="sub">${t("agent")} ${no(cur)} · ${esc(L.cls)} · ${esc(L.species)}</div>`;
     const own = mine && mine.charId === c.id, tk = picks[c.id] && !own, tb = $("takeBtn");
     tb.textContent = own ? t("mineB") : tk ? t("taken")(picks[c.id]) : t("take");
@@ -388,7 +388,15 @@ footer{text-align:center;font-size:13px;opacity:.5;margin-top:44px}
   const restart = () => { vid.currentTime = 0; vid.muted = false; vid.play(); vlabel(); };
   vid.onclick = restart; $("vidBtn").onclick = restart;
   ["play", "ended", "volumechange"].forEach((e) => vid.addEventListener(e, vlabel));
-  vid.play().catch(vlabel);
+  // sound on by default; if the browser blocks it, play muted and turn the sound on at the first touch
+  vid.muted = false;
+  vid.play().catch(() => {
+    vid.muted = true; vid.play().catch(vlabel); vlabel();
+    const wake = (e) => { if (e.target.closest && e.target.closest("#vidBox")) return;
+      ["pointerdown", "keydown", "touchstart"].forEach((n) => removeEventListener(n, wake, true));
+      if (!vid.ended && vid.muted) { vid.muted = false; if (vid.currentTime < 4) vid.currentTime = 0; } vlabel(); };
+    ["pointerdown", "keydown", "touchstart"].forEach((n) => addEventListener(n, wake, true));
+  });
   let tt; function toast(m) { const el = $("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2600); }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".ov.on").forEach((o) => closeOv(o.id)); });
   applyLang();
