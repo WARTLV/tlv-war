@@ -214,15 +214,6 @@ footer{text-align:center;font-size:13px;opacity:.5;margin-top:44px}
   </div>
 </div>
 
-<div class="ov" id="nameOv" role="dialog" aria-modal="true">
-  <form class="sheet" id="nameForm" novalidate>
-    <div class="lt bleed"><div class="nm" data-t="nameH"></div><div class="sub" id="nameSub"></div></div>
-    <input id="nameIn" maxlength="28" autocomplete="given-name" required>
-    <div class="err" id="nameErr" role="alert"></div>
-    <button class="cta" type="submit" data-t="confirm"></button>
-    <button class="cta nv" type="button" data-close="nameOv" data-t="cancel"></button>
-  </form>
-</div>
 
 <div class="ov" id="passOv" role="dialog" aria-modal="true">
   <button class="x" data-close="passOv" aria-label="close">×</button>
@@ -244,23 +235,23 @@ footer{text-align:center;font-size:13px;opacity:.5;margin-top:44px}
     he: { evName:"מדרגות הבאמפים", evSub:"ערב מבוכים ודרקונים · שני 21.12 · 19:00", breaking:"מבזק",
       crawl:"MAKE TEL AVIV FREAK AGAIN • ", toData:"לחצו לנתונים", ig:"OY VEY באינסטגרם", toCard:"לחצו לקלף", sound:"🔊 לחצו לסאונד", replay:"▶ לצפות שוב",
       tickets:"כרטיסים", pickH:"בחרו את הסוכן שלכם", pickSub:"לוחצים על סוכן, והקלף שלו נפתח", foot:"ערב מבוכים ודרקונים",
-      prev:"› הקודם", next:"הבא ‹", take:"זה הסוכן שלי", taken:(n)=>`תפוס · ${n}`, mineB:"זה הסוכן שלך", takenTag:"תפוס", mineTag:"שלך",
-      agent:"סוכן", nameH:"איך קוראים לך?", confirm:"לתפוס את הסוכן", cancel:"ביטול", nameErr:"צריך שם",
-      myCard:"הסוכן שלי", agentOf:"הסוכן של", ev:"מדרגות הבאמפים · שני 21.12 · 19:00 · בית רומנו",
+      prev:"› הקודם", next:"הבא ‹", take:"זה הסוכן שלי", taken:"תפוס", mineB:"זה הסוכן שלך", takenTag:"תפוס", mineTag:"שלך",
+      agent:"סוכן", confirm:"לתפוס את הסוכן", cancel:"ביטול",
+      myCard:"הסוכן שלי", agentOf:"הסוכן שלי", ev:"מדרגות הבאמפים · שני 21.12 · 19:00 · בית רומנו",
       show:"הראו את המסך הזה בכניסה", share:"שליחה לחבר/ה בוואטסאפ", change:"להחליף סוכן",
       shareText:(n)=>`תפסתי את ${n}. מדרגות הבאמפים, ערב מבוכים ודרקונים של OY VEY. תבחרו סוכן לפני שנגמר:`,
       already:"כבר יש לך סוכן. אפשר להחליף מתוך הסוכן שלך.",
-      here:"כאן", there:"שם", lvl:"דרגה", hp:"חיים", ac:"שריון", speed:"מהירות", abil:["כוח","זריזות","חוסן","תבונה","חוכמה","כריזמה"], nissim:"ניסים אומר:" },
+      here:"כאן", there:"שם", lvl:"דרגה", hp:"חיים", ac:"שריון", speed:"מהירות", abil:["כוח","זריזות","חוסן","תבונה","חוכמה","כריזמה"], },
     en: { evName:"MADREGOT HABUMPIM", evSub:"A D&D night · Mon 21.12 · 19:00", breaking:"BREAKING",
       crawl:"MAKE TEL AVIV FREAK AGAIN • ", toData:"Tap for stats", ig:"OY VEY on Instagram", toCard:"Tap for the card", sound:"🔊 Tap for sound", replay:"▶ Watch again",
       tickets:"Tickets", pickH:"CHOOSE YOUR AGENT", pickSub:"Tap an agent to open their card", foot:"A Dungeons & Dragons night",
-      prev:"‹ Prev", next:"Next ›", take:"This is my agent", taken:(n)=>`Taken · ${n}`, mineB:"This is your agent", takenTag:"TAKEN", mineTag:"YOURS",
-      agent:"AGENT", nameH:"YOUR NAME?", confirm:"Take this agent", cancel:"Cancel", nameErr:"A name, please",
-      myCard:"My agent", agentOf:"Agent of", ev:"Madregot HaBumpim · Mon 21.12 · 19:00 · Beit Romano",
+      prev:"‹ Prev", next:"Next ›", take:"This is my agent", taken:"Taken", mineB:"This is your agent", takenTag:"TAKEN", mineTag:"YOURS",
+      agent:"AGENT", confirm:"Take this agent", cancel:"Cancel",
+      myCard:"My agent", agentOf:"My agent", ev:"Madregot HaBumpim · Mon 21.12 · 19:00 · Beit Romano",
       show:"Show this screen at the door", share:"Send to a friend on WhatsApp", change:"Change agent",
       shareText:(n)=>`I took ${n}. Madregot HaBumpim, an OY VEY D&D night. Pick your agent before they're gone:`,
       already:"You already have an agent. You can change it from your agent.",
-      here:"Here", there:"There", lvl:"Lv", hp:"HP", ac:"AC", speed:"Speed", abil:["STR","DEX","CON","INT","WIS","CHA"], nissim:"Nissim says:" }
+      here:"Here", there:"There", lvl:"Lv", hp:"HP", ac:"AC", speed:"Speed", abil:["STR","DEX","CON","INT","WIS","CHA"], }
   };
   let lang = localStorage.getItem("oyvey_lang") === "en" ? "en" : "he";
   const t = (k) => T[lang][k];
@@ -326,7 +317,7 @@ footer{text-align:center;font-size:13px;opacity:.5;margin-top:44px}
       <div class="z z4"><div class="trait">${esc(L.trait)}</div></div>${bot}`;
     $("vLt").innerHTML = `<div class="nm">${esc(L.name)}</div><div class="sub">${t("agent")} ${no(cur)} · ${esc(L.cls)} · ${esc(L.species)}</div>`;
     const own = mine && mine.charId === c.id, tk = picks[c.id] && !own, tb = $("takeBtn");
-    tb.textContent = own ? t("mineB") : tk ? t("taken")(picks[c.id]) : t("take");
+    tb.textContent = own ? t("mineB") : tk ? t("taken") : t("take");
     tb.disabled = !!tk; tb.style.opacity = tk ? .45 : 1;
     hint();
     if (fresh) {
@@ -348,16 +339,8 @@ footer{text-align:center;font-size:13px;opacity:.5;margin-top:44px}
     const c = CAST[cur], mine = S.myPick();
     if (mine && mine.charId === c.id) { closeOv("viewOv"); openPass(); return; }
     if (mine) { toast(t("already")); return; }
-    const p = S.getProfile(); $("nameIn").value = p ? p.name : ""; $("nameErr").textContent = "";
-    $("nameSub").textContent = `${t("agent")} ${no(cur)} · ${c[lang].name}`;
-    openOv("nameOv"); setTimeout(() => $("nameIn").focus(), 50);
-  };
-  $("nameForm").onsubmit = (e) => {
-    e.preventDefault(); const n = $("nameIn").value.trim();
-    if (!n) { $("nameErr").textContent = t("nameErr"); return; }
-    const c = CAST[cur]; S.setProfile(n, "");
-    const r = S.claim(c.id, n); if (!r.ok) { $("nameErr").textContent = t("taken")(r.takenBy); return; }
-    S.setMyPick(c.id, n); closeOv("nameOv"); closeOv("viewOv"); renderGrid(); syncPassBtn(); playOyvey();
+    const r = S.claim(c.id, "me"); if (!r.ok) { toast(t("taken")); return; }
+    S.setMyPick(c.id, "me"); closeOv("viewOv"); renderGrid(); syncPassBtn(); playOyvey();
   };
 
   function syncPassBtn() { $("passBtn").classList.toggle("hidden", !S.myPick()); document.body.classList.toggle("haspass", !!S.myPick()); }
@@ -366,7 +349,7 @@ footer{text-align:center;font-size:13px;opacity:.5;margin-top:44px}
     const mp = S.myPick(); if (!mp) return; const i = CAST.findIndex((x) => x.id === mp.charId); if (i < 0) return; const c = CAST[i], L = c[lang];
     $("passBox").innerHTML = `
       <div class="passcard"><img src="${art(c)}" alt=""><div class="pl t${L.name.length > 13 ? " long" : ""}">${esc(L.name)}</div><div class="pl bt">${t("agent")} ${no(i)}</div></div>
-      <div class="lt bleed"><div class="nm">${t("agentOf")} ${esc(mp.name)}</div><div class="sub">${t("ev")}</div></div>
+      <div class="lt bleed"><div class="nm">${t("agentOf")}</div><div class="sub">${t("ev")}</div></div>
       <a class="cta ig" target="_blank" rel="noopener" href="https://www.instagram.com/oy.vey.roll/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>${t("ig")}</a>
       ${TICKET_URL ? `<a class="cta" target="_blank" rel="noopener" href="${TICKET_URL}">${t("tickets")}</a>` : ""}
       <button class="cta nv" id="changeBtn">${t("change")}</button>`;
