@@ -47,15 +47,20 @@ main{overflow-x:clip;max-width:1500px;margin:auto;padding:clamp(20px,3.4vh,40px)
 .orb{position:relative;display:block;aspect-ratio:1;isolation:isolate}
 .orb>img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 26px #f7e6c22b)}
 /* המסלול: מחליף צד רק כשהירח כבר מחוץ לכוכב, אחרת הוא נראה עובר דרכו */
-.orb{--x:54%;--y:31%;--t:7%}
+.orb{--x:55%;--y:22%;--t:31%}
 .moon{position:absolute;inset:0;z-index:2;pointer-events:none;animation:mx 9s cubic-bezier(.37,0,.63,1) infinite alternate,mz 18s step-end infinite}
 .moon i{position:absolute;inset:0;display:grid;place-items:center;animation:my 9s cubic-bezier(.37,0,.63,1) -4.5s infinite alternate}
 .moon button{pointer-events:auto;width:46%;font-style:normal;text-align:center;position:relative}
 .moon button img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 8px #0006)}
-.moon button span{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:2px;white-space:nowrap;font-size:15px;line-height:1.3;text-shadow:0 1px 4px #14162a,0 0 10px #14162a}
-@keyframes mx{from{transform:translate(calc(var(--x)*-1),var(--t))}to{transform:translate(var(--x),calc(var(--t)*-1))}}
+.moon button span{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:2px;white-space:nowrap;animation:mn 18s linear infinite;font-size:15px;line-height:1.3;text-shadow:0 1px 4px #14162a,0 0 10px #14162a}
+@keyframes mx{from{transform:translate(calc(var(--x)*-1),calc(var(--t)*var(--m,1)))}to{transform:translate(var(--x),calc(var(--t)*var(--m,1)*-1))}}
+/* אצל ביג המסלול נוטה הפוך, כדי שהירח לא יעבור דרך זנב הבנדנה */
+.orb:has(.moon [data-go=wartlv]){--m:-1}.orb .moon [data-go=wartlv] span{animation-name:mr}
+@keyframes mr{0%,3%{opacity:0}13%,50%{opacity:1}60%,100%{opacity:0}}
 @keyframes my{from{transform:translateY(calc(var(--y)*-1)) scale(.72);filter:brightness(.55)}to{transform:translateY(var(--y)) scale(1.22);filter:none}}
 @keyframes mz{0%{z-index:2}50%{z-index:0}}
+/* השם נמוג לפני שהירח עובר מאחור, וחוזר כשהוא יוצא */
+@keyframes mn{0%,38%{opacity:1}47%,90%{opacity:0}100%{opacity:1}}
 .label{display:block;margin-top:22px;max-width:250px;text-align:center}
 .label b{display:block;font-weight:400;font-size:23px;line-height:1.3}
 .label span{display:block;color:var(--dim);text-wrap:balance}
@@ -67,7 +72,7 @@ main{overflow-x:clip;max-width:1500px;margin:auto;padding:clamp(20px,3.4vh,40px)
 
 /* עולם אחד */
 .room{display:grid;grid-template-columns:minmax(240px,400px) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:start;padding-top:10px}
-.room>.orb{width:100%;position:sticky;top:32px;padding:16%;--x:47%;--y:21%;--t:4.8%}
+.room>.orb{width:100%;position:sticky;top:32px;padding:16%;--x:47%;--y:18%;--t:12%}
 .room .moon button{width:30%}
 .room h1{font-size:clamp(32px,3.6vw,52px);line-height:1.15}
 .lead{margin-top:8px;font-size:clamp(18px,1.5vw,21px);max-width:36em;text-wrap:pretty}
@@ -163,13 +168,13 @@ dialog::backdrop{background:#171717e6}
 dialog img,dialog video{max-width:94vw;max-height:88vh}
 .x{display:block;color:#f7f1e4;padding:8px 0;min-height:44px}
 
-@media(max-width:1050px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:54px;padding-top:24px}.world:last-child{grid-column:1/-1}.world .orb,.world:has(.moon) .orb{width:min(59%,250px)}}
+@media(max-width:1050px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:54px;padding-top:24px}.world:last-child{grid-column:1/-1}.world .orb,.world:has(.moon) .orb{width:min(59%,250px)}.world .label{margin-top:76px}}
 @media(max-width:1000px){.room{grid-template-columns:1fr;gap:18px}.room>.orb{position:relative;top:0;width:min(94%,500px);padding:min(16%,90px);margin:auto}}
 @media(min-width:1001px){.room>.orb:has(.moon){width:88%;margin:auto}}
 @media(max-width:640px){
   .wall{gap:34px 12px;padding-top:6px}
   .world .orb{width:84%;margin-top:14%}.world .label{margin-top:calc(18% + 30px)}
-  .world:has(.moon) .orb{width:84%;--x:44%;--y:27%;--t:38%}.world .moon button span{font-size:13px}.world:has(.moon) .label{margin-top:calc(18% + 30px)}
+  .world:has(.moon) .orb{width:84%;--x:46%;--y:19%;--t:43%}.world .moon button span{font-size:13px}.world:has(.moon) .label{margin-top:calc(18% + 30px)}
   .world:last-child .orb{width:calc(42% - 5px);margin-top:0}.world:last-child .label{margin-top:14px}
   .room>.orb{width:100%;padding:14%}.room>.orb:has(.moon){padding:18%;margin-bottom:26px;--x:36%;--y:22%;--t:30%}.room .moon button{width:28%}
   .steps{grid-template-columns:1fr!important}.steps li{margin-top:0!important}
@@ -181,7 +186,7 @@ dialog img,dialog video{max-width:94vw;max-height:88vh}
   .pick{grid-template-columns:repeat(3,minmax(0,1fr))}
   .face.b:not(.raw){padding:16px 18px;gap:6px;font-size:15px;line-height:1.35}.face h2{font-size:24px}.face .job{font-size:16px}.face ul{gap:5px;margin:4px 0}
 }
-@media(prefers-reduced-motion:reduce){.flip .in{transition:none;animation:none}.world img{transition:none}.moon,.moon i{animation:none}.moon{transform:translate(calc(var(--x)*-1),var(--t))}}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none;animation:none}.world img{transition:none}.moon,.moon i,.orb .moon button span{animation:none}.moon{transform:translate(calc(var(--x)*var(--m,1)*-1),var(--t))}}
 </style>
 </head>
 <body>
