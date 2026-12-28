@@ -134,7 +134,7 @@ details h3{margin-top:18px}
 /* השיטה: הבלוקים האדומים והשחורים מהפוסטים */
 .bars{display:grid;gap:16px;margin-top:18px;max-width:720px}
 .bar2{display:flex;gap:6px;margin-top:4px}
-.bar2 span{background:var(--mark);color:#171717;border-radius:6px;padding:14px 10px;text-align:center;white-space:nowrap}
+.bar2 span{background:var(--mark);color:#171717;border-radius:6px;padding:10px 4px;text-align:center;white-space:nowrap;line-height:1.3}.bar2 em{display:block;font-style:normal;font-size:15px}
 .bar2 span+span{background:#12131f;color:var(--paper)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
 .steps li{background:#12131f;border-radius:8px;padding:16px;margin-top:calc((3 - var(--s))*24px)}
@@ -272,7 +272,7 @@ const WORLDS=[
  def:()=>t("שיבוץ החלטות מדויקות, עד שנהיה מזה עולם","Setting precise decisions in place, until they become a world"),
  lead:()=>t("הAI מבצע. הדמיון מחליט. והספציפיות דואגת שמה שבראש שלך הוא מה שמגיע ללב של מי שמסתכל.","AI executes. Imagination decides. And specificity makes sure that what's in your head is what reaches the heart of whoever is looking."),
  body:()=>topic(t("חוק ה80/20","The 80/20 rule"),t("מה נשאר אצל היוצר, ומה עובר לAI.","What stays with the creator, and what moves to AI."),
-   `<div class="bars">${[["משמעות היצירה","The meaning of the work",80],["זמן היצירה","The time it takes",20]].map(([h,e,n])=>`<div><p>${t(h,e)}</p><div class="bar2"><span style="flex:${n}">${n>50?t("הוויב","The vibe")+" ":""}${n}%</span><span style="flex:${100-n}">${n<50?t("הביצוע","The execution")+" ":""}${100-n}%</span></div></div>`).join("")}</div>`
+   `<div class="bars">${[["משמעות היצירה","The meaning of the work",80],["זמן היצירה","The time it takes",20]].map(([h,e,n])=>`<div><p>${t(h,e)}</p><div class="bar2"><span style="flex:${n}"><em>${t("הוויב","The vibe")}</em> ${n}%</span><span style="flex:${100-n}"><em>${t("הביצוע","Execution")}</em> ${100-n}%</span></div></div>`).join("")}</div>`
    +cols([[t("הוויב נשאר אצל היוצר","The vibe stays with the creator"),t("הרעיון, הסגנון, הקומפוזיציה והשפה. הם רוב המשמעות, ולוקחים מעט מהזמן.","The idea, the style, the composition and the language. They're most of the meaning, and take little of the time.")],
     [t("הביצוע עובר לAI","The execution moves to AI"),t("נכון, הקראפט הוא החלק הסקסי, אבל יש שם הרבה שומן להוריד.","True, craft is the sexy part, but there's a lot of fat to trim there.")],
     [t("והטאץ' של האומן?","And the artist's touch?"),t("משבצים בביצוע החלטות מדויקות: הרגש, הצבע, הזווית, ומה לא.","You set precise decisions into the execution: the feeling, the colour, the angle, and what to leave out.")]]))
