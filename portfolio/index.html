@@ -695,7 +695,7 @@ function system(){
   EL.addEventListener("pointerup",up);EL.addEventListener("pointercancel",up);EL.addEventListener("dragstart",e=>e.preventDefault());
   let acc=0,quiet=0;EL.addEventListener("wheel",e=>{const side=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(e.ctrlKey||!side&&document.documentElement.scrollHeight>innerHeight+4)return;e.preventDefault();
     if(e.timeStamp<quiet)return;acc+=side?e.deltaX:e.deltaY;if(Math.abs(acc)>38){turn(Math.sign(acc));acc=0;quiet=e.timeStamp+420}},{passive:false});
-  place(); run(); ro.disconnect(); ro.observe(EL);
+  fit(); place(); run(); ro.disconnect(); ro.observe(EL);
 }
 function pick(x,y,nm){if(nm)return WORLDS.findIndex(w=>w.id===nm.dataset.go);const b=EL.getBoundingClientRect();x-=b.left+b.width/2;y-=b.top;
   return POS.reduce((k,p,i)=>Math.hypot(x-p.x,y-p.y)<p.r+(i===hov?8:4)&&(k<0||p.z>POS[k].z)?i:k,-1)}
@@ -737,6 +737,10 @@ function fly(){const c=WORLDS.findIndex(w=>w.id==="career"),k=EL.querySelector("
 const nearest=r=>ANG.reduce((k,a,i)=>Math.abs(wrap(a+r))<Math.abs(wrap(ANG[k]+r))?i:k,0);
 const beside=(d,from)=>{let k=from,b=9;ANG.forEach((a,i)=>{if(i===from)return;let y=wrap(a-ANG[from])*d;if(y<=0)y+=2*Math.PI;if(y<b){b=y;k=i}});return k};
 function open(i){if(i===win)return;win=i;app.querySelectorAll(".world").forEach((n,k)=>{n.classList.toggle("open",k===i);const v=n.querySelector(".win video");if(!v)return;if(k===i){if(!v.src)v.poster=(v.src=v.dataset.src).replace('.mp4','.webp');v.currentTime=0;if(!still)roll(v)}else setTimeout(()=>{if(win!==k)v.pause()},400)})}
+const focusHTML=(w,m)=>`<div class="in"><h2>${title(w)}</h2><p>${w.line().replace(/\n/g," ")}</p><div class="act"><button class="enter" data-go="${w.id}">${m?t("להיכנס לירח","Enter this moon"):t("להיכנס לעולם","Enter this world")}</button>${insta(w)}</div></div>`;
+function fit(){const box=app.querySelector(".focus>div");if(!box)return;const g=document.createElement("div");g.style.cssText=`position:absolute;visibility:hidden;pointer-events:none;width:${box.clientWidth}px`;box.parentNode.append(g);
+  let k=0;for(const w of WORLDS)g.innerHTML=focusHTML(w),k=Math.max(k,g.offsetHeight);for(const w of MOONS)g.innerHTML=focusHTML(w,1),k=Math.max(k,g.offsetHeight);g.remove();box.style.minHeight=Math.ceil(k)+"px"}
+document.fonts?.ready.then(()=>{if(EL&&EL.isConnected){fit();place()}});
 function place(){
   const el=EL;if(!el||!el.isConnected)return;
   const W=el.clientWidth,H=el.clientHeight,wide=W>700,b=wide?Math.min(W*.30,H*.47):Math.min(W*.46,H*.43),rx=wide?Math.min(W*.5-b*.16,680):W*.52,ry=Math.min(rx*(wide?.27:.50),(H-b*.86)/2),cy=b*.30+ry+Math.max(0,H-b*.86-2*ry)*.45,tilt=wide?-.085:-.15,ct=Math.cos(tilt),st=Math.sin(tilt); DIM={rx};const SUN=b*(wide?.78:.84);
@@ -752,7 +756,7 @@ function place(){
     const m=n.lastElementChild;m.style.transform=`translateX(-50%) scale(${(1/s).toFixed(3)})`;m.style.opacity=i===win||me?0:(z<0&&Math.abs(x)<SUN*.42+18?0:Math.min(1,Math.max(.0,(1-q)*14))).toFixed(2)});
   const sun=el.querySelector(".sun"),S=SUN;sun.style.width=sun.style.height=S+"px";sun.style.zIndex=50;sun.style.transform=`translate(-50%,-50%) translate(0,${(cy-b*(wide?.20:.25)).toFixed(1)}px)`;fly();
   const k=mo>=0?mo:win>=0?win:goal!==null?nearest(goal):top,key=mo>=0?"m"+mo:k;
-  if(key!==shown){shown=key;const p=WORLDS[k],w=mo>=0?MOONS.find(m=>m.of===p.id):p,box=app.querySelector(".focus>div");home=p.id;box.setAttribute("aria-live",auto?"off":win>=0||mo>=0||goal!==null?"polite":"off");box.innerHTML=`<div class="in"><h2>${title(w)}</h2><p>${w.line().replace(/\n/g," ")}</p><div class="act"><button class="enter" data-go="${w.id}">${mo>=0?t("להיכנס לירח","Enter this moon"):t("להיכנס לעולם","Enter this world")}</button>${insta(w)}</div></div>`}
+  if(key!==shown){shown=key;const p=WORLDS[k],w=mo>=0?MOONS.find(m=>m.of===p.id):p,box=app.querySelector(".focus>div");home=p.id;box.setAttribute("aria-live",auto?"off":win>=0||mo>=0||goal!==null?"polite":"off");box.innerHTML=focusHTML(w,mo>=0)}
 }
 function run(){cancelAnimationFrame(raf);let p=now();const f=n=>{if(!EL||!EL.isConnected){raf=0;return}const dt=Math.min(50,Math.max(0,n-p));p=n;
     if(goal!==null){rot+=(goal-rot)*(still?1:1-Math.exp(-dt/210));if(Math.abs(goal-rot)<.004){rot=goal;goal=null;if(hov<0){open(nearest(rot));rest=now()+8000}}}
@@ -766,7 +770,7 @@ function run(){cancelAnimationFrame(raf);let p=now();const f=n=>{if(!EL||!EL.isC
 function face(i){unmoon();auto=false;hov=-1;open(-1);goal=rot+wrap(-ANG[i]-rot);vel=0;used()}
 function turn(d){const c=nearest(goal===null?rot:goal);face(beside(d,c))}
 function used(){touched=true;app.querySelector(".hint")?.classList.add("off")}
-addEventListener("resize",()=>place());
+addEventListener("resize",()=>{if(EL&&EL.isConnected)fit();place()});
 const ro=new ResizeObserver(()=>place());
 addEventListener("keydown",e=>{if(!app.classList.contains("home")||e.ctrlKey||e.altKey||e.metaKey)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();turn(d)}});
 const CHAP={mashpech:[["מה זה","What it is",[0,1]],["הDNA","The DNA",[2,3,4,5]],["מה מקבלים","What you get",[6,7,8]]],
