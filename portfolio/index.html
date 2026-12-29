@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only dark">
 <meta name="theme-color" content="#2a2e48">
-<title>ליאור פלד · אומנות הספציפיות</title>
+<title>Lior Peled · Portfolio</title>
 <meta name="description" content="ליאור פלד · זהות וDNA למותגים, נבנים עם AI.">
 <style>
 @font-face{font-family:H;src:url(v2/img/worlds/font.ttf);font-display:swap}
-:root{color-scheme:only dark;--paper:#f7f1e4;--ink:#f7f1e4;--dim:#d2cabb;--line:#f7f1e433;--red:#ff7b66;--mark:#e44932}
+@font-face{font-family:H;font-weight:700;src:url(v2/img/worlds/font-bold.ttf);font-display:swap}
+@font-face{font-family:K;src:url(v2/img/worlds/karantina.ttf);font-display:swap}
+@font-face{font-family:A;src:url(v2/img/worlds/anton.ttf);font-display:swap}
+:root{color-scheme:only dark;--paper:#f7f1e4;--ink:#f7f1e4;--dim:#dcd5c7;--line:#f7f1e433;--red:#ff7b66;--mark:#e44932}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:#282b45;color:var(--ink);font:400 17px/1.55 H,"Segoe UI",sans-serif}
-/* חלל: שכבה קבועה מאחורי הכל, כדי שגם הטלפון לא יקפיץ אותה בגלילה */
-body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:url(v2/img/worlds/space.webp) center/cover}
+body{margin:0;min-height:100vh;background:#363c66;color:var(--ink);font:400 17px/1.55 H,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:url(v2/img/worlds/space-l.webp) center/cover}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
 a{color:inherit;text-underline-offset:4px}
 img,video{display:block;max-width:100%}
@@ -28,59 +30,87 @@ main{overflow-x:clip;max-width:1500px;margin:auto;padding:clamp(20px,3.4vh,40px)
 .bar button{padding:10px 0;color:var(--dim)}
 .bar button:hover{color:var(--ink)}
 
-/* הבית */
+.bar .back{display:flex;align-items:center;gap:9px;color:var(--ink)}.in .bar{justify-content:flex-start}.bar [data-lang]{margin-inline-start:auto}
+.in .bar{position:sticky;top:0;z-index:20}.in .bar::before{content:"";position:absolute;inset:-40px -100vw -16px;z-index:-1;pointer-events:none;background:linear-gradient(#30355c00,#30355c 45%,#30355cee 78%,#30355c00)}
+
 .head{padding:clamp(4px,1vh,12px) 0 clamp(10px,2vh,24px)}
-.head h1{font-size:clamp(46px,7.4vw,112px);line-height:1.04;letter-spacing:-.01em}
-.head h1 u{text-decoration:none;display:inline-block;padding-bottom:.13em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13C70 6 150 5 230 8s120 5 167-2' fill='none' stroke='%23e44932' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% .16em no-repeat}
-.room .def{margin:10px 0 0;font-size:clamp(24px,2.3vw,34px);line-height:1.3;text-wrap:balance}
+.head h1 small{display:block;font-weight:400;font-size:.3em;line-height:1.3;color:var(--ink)}
+.head h1{font-weight:700;font-size:clamp(46px,7.4vw,112px);line-height:1.04;letter-spacing:-.01em}
+.ttl{display:block;width:clamp(236px,25vw,400px);height:auto;margin:4px auto 0}
+.room .def{margin:12px 0 0;font-weight:700;font-size:clamp(24px,2.5vw,34px);line-height:1.3;text-wrap:balance}
 .head .def{margin-top:14px;font-size:clamp(21px,2.1vw,32px);line-height:1.35;text-wrap:balance}
 .head .dim{margin-top:4px;font-size:clamp(17px,1.4vw,21px)}
-.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.world{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;min-width:0}
-.world .orb{width:min(88%,300px)}.world .label{margin-top:58px}.world .ig{margin-top:auto}
-.world .label span{white-space:pre-line}
-/* כל הכדורים באותו קוטר ובאותו מרכז, בלי קשר לכתר, לבנדנה או לטיל */
-.world .orb>img{transition:transform .25s;transform:translate(var(--px),var(--py)) scale(var(--k))}
-.world[data-go=bigcom] .orb>img{--k:0.994;--px:1.5%;--py:-1.0%}.world[data-go=lecture] .orb>img{--k:0.928;--px:0.3%;--py:-0.1%}.world[data-go=oyvey] .orb>img{--k:1.088;--px:0.1%;--py:-13.1%}.world[data-go=mashpech] .orb>img{--k:0.947;--px:0.6%;--py:-0.9%}.world[data-go=career] .orb>img{--k:1.111;--px:10.3%;--py:-9.7%}
-.world:hover .orb>img{transform:translate(var(--px),calc(var(--py) - 5px)) scale(var(--k))}
-/* הירח: שתי תנועות סינוס בהפרש רבע סיבוב = מסלול אליפסה. חצי סיבוב לפני הכוכב, חצי מאחוריו */
+.world .orb>img{transform:translate(var(--px),var(--py)) scale(var(--k))}
+.world[data-go=bigcom] .orb>img{--k:0.994;--px:1.5%;--py:-1.0%}.world[data-go=lecture] .orb>img{--k:0.928;--px:0.3%;--py:-0.1%}.world[data-go=oyvey] .orb>img{--k:1.088;--px:0.1%;--py:-13.1%}.world[data-go=mashpech] .orb>img{--k:0.947;--px:0.6%;--py:-0.9%}.world[data-go=process] .orb>img{--k:.979;--px:.6%;--py:-.2%}.world[data-go=career] :is(.orb>img,.rk){--k:1.111;--px:10.3%;--py:-9.7%}
 .orb{position:relative;display:block;aspect-ratio:1;isolation:isolate}
 .orb>img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 26px #f7e6c22b)}
-/* המסלול: מחליף צד רק כשהירח כבר מחוץ לכוכב, אחרת הוא נראה עובר דרכו */
 .orb{--x:55%;--y:22%;--t:31%}
-.moon{position:absolute;inset:0;z-index:2;pointer-events:none;animation:mx 9s cubic-bezier(.37,0,.63,1) infinite alternate,mz 18s step-end infinite}
-.moon i{position:absolute;inset:0;display:grid;place-items:center;animation:my 9s cubic-bezier(.37,0,.63,1) -4.5s infinite alternate}
+.moon{position:absolute;inset:0;z-index:2;pointer-events:none;animation:mx 8s cubic-bezier(.37,0,.63,1) infinite alternate,mz 16s step-end infinite}
+.moon i{position:absolute;inset:0;display:grid;place-items:center;animation:my 8s cubic-bezier(.37,0,.63,1) -4s infinite alternate}
 .moon button{pointer-events:auto;width:46%;font-style:normal;text-align:center;position:relative}
 .moon button img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 8px #0006)}
-.moon button span{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:2px;white-space:nowrap;animation:mn 18s linear infinite;font-size:15px;line-height:1.3;text-shadow:0 1px 4px #14162a,0 0 10px #14162a}
+.moon button .tg{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:2px;white-space:nowrap;animation:mn 16s linear infinite;font-size:15px;line-height:1.3;text-shadow:0 1px 4px #14162a,0 0 10px #14162a}
 @keyframes mx{from{transform:translate(calc(var(--x)*-1),calc(var(--t)*var(--m,1)))}to{transform:translate(var(--x),calc(var(--t)*var(--m,1)*-1))}}
-/* אצל ביג המסלול נוטה הפוך, כדי שהירח לא יעבור דרך זנב הבנדנה */
-.orb:has(.moon [data-go=wartlv]){--m:-1}.orb .moon [data-go=wartlv] span{animation-name:mr}
+.orb:has(.moon [data-go=wartlv]){--m:-1}.orb .moon [data-go=wartlv] .tg{animation-name:mr}
 @keyframes mr{0%,3%{opacity:0}13%,50%{opacity:1}60%,100%{opacity:0}}
 @keyframes my{from{transform:translateY(calc(var(--y)*-1)) scale(.72);filter:brightness(.55)}to{transform:translateY(var(--y)) scale(1.22);filter:none}}
 @keyframes mz{0%{z-index:2}50%{z-index:0}}
-/* השם נמוג לפני שהירח עובר מאחור, וחוזר כשהוא יוצא */
 @keyframes mn{0%,38%{opacity:1}47%,90%{opacity:0}100%{opacity:1}}
 .label{display:block;margin-top:22px;max-width:250px;text-align:center}
 .label b{display:block;font-weight:400;font-size:23px;line-height:1.3}
 .label span{display:block;color:var(--dim);text-wrap:balance}
 .ig{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--ink);text-decoration:none;font-size:16px}
 .ig:hover{text-decoration:underline}
-/* על שביל החלב: כל כוכב בגובה אחר */
-@media(min-width:1051px){.home{min-height:100vh}
-.wall{padding-top:clamp(20px,5vh,60px)}}
+.home .bar{position:absolute;inset-inline-end:clamp(20px,4.6vw,72px);z-index:3}.home{position:relative}
+.home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:18px}
+.home .head{text-align:center;padding-bottom:0}.home .head h1{font-size:clamp(50px,6.6vw,96px)}.home .head .def{margin-top:8px;font-size:clamp(20px,1.8vw,27px);color:var(--dim)}
+.sys{position:relative;flex:1 1 auto;min-height:300px;max-height:620px;margin-top:10px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.sys.drag{cursor:grabbing}.sys.drag *{cursor:grabbing}
+.sys img{-webkit-user-drag:none}
+.sky{position:absolute;left:0;top:-60px;width:100%;pointer-events:none}
+.sun{position:absolute;left:50%;top:0;pointer-events:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#ffd98a80 0,#ffcf7a3d 34%,#ffb86a12 56%,transparent 70%)}.sun img{width:78%;animation:sway 5s steps(8) infinite alternate}@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+.lit{position:absolute;z-index:1;inset:13%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--l,50% 50%),#ffdc9c66 0,#ffcb8426 34%,transparent 62%)}
+.world[data-go=career] .lit{opacity:.35}.rk{position:absolute;inset:0;z-index:3;pointer-events:none;transform:translate(var(--px),var(--py)) scale(var(--k))}.fx{position:absolute;left:-70%;top:-70%;width:240%;height:240%}.rr{position:absolute;inset:0;transform-origin:72.4% 31%}.rr img{position:absolute;inset:0;width:100%;height:100%}.rr img+img,.rr.b img:first-child{opacity:0}.rr.b img+img{opacity:1}
+.world{position:absolute;left:50%;top:0;cursor:inherit;will-change:transform}.world .orb{width:100%;animation:bob 5s ease-in-out infinite alternate}.world:nth-child(2n) .orb{animation-duration:6.4s;animation-delay:-2s}.world:nth-child(3n) .orb{animation-delay:-3.6s}
+.world{cursor:pointer}
+.win{position:absolute;z-index:1;inset:13%;border-radius:50%;overflow:hidden;clip-path:circle(calc(var(--g,0)*50%));background:#14162a;box-shadow:inset 0 0 0 2px #f6f1e4}.win video{width:100%;height:100%;object-fit:cover}.win::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px #f6f1e4,inset 0 6px 22px #0009}
+.world.open .nm,.world.mo .nm{opacity:0}
+.mw{position:absolute;inset:4%;border-radius:50%;overflow:hidden;background:#14162a;clip-path:circle(0);transition:clip-path .35s .08s}.mw video{width:100%;height:100%;object-fit:cover;display:block}.mw::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px #f6f1e4}
+.moon button .ph{position:relative;display:block;aspect-ratio:1}
+.moon button{transition:scale .35s cubic-bezier(.2,.8,.3,1),translate .35s cubic-bezier(.2,.8,.3,1)}
+.moon.on,.moon.on i{animation-play-state:paused}.moon.on{z-index:5!important}.moon.on i{filter:none!important}.moon.on .mw{clip-path:circle(50%)}
+.orb .moon.on button{scale:var(--ms);translate:var(--dx) var(--dy)}
+.orb .moon.on button .tg{animation:none;opacity:1;font-size:calc(15px/var(--mz))}.world .moon.on button .tg{visibility:hidden}.tg em{display:none;font-style:normal}.moon.on .tg em{display:inline}
+.world .win{transition:opacity .25s}.world.mo .win{opacity:0}
+.focus .in{animation:fin .32s both}@keyframes fin{from{opacity:0;translate:0 6px}}
+::view-transition-group(star){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+.world .orb{--y:calc(22% - 15%*var(--g,0));--t:calc(31% - 17%*var(--g,0))}.world .moon button{scale:calc(1 - .42*var(--g,0))}.world.open .moon button .tg{visibility:hidden}
+@keyframes bob{from{translate:0 -1.4%}to{translate:0 1.4%}}
+.nm{position:absolute;left:50%;top:91%;white-space:nowrap;font-size:16px;line-height:1.2;text-align:center;transform-origin:50% 0;text-shadow:0 1px 4px #14162a,0 0 10px #14162a;transition:opacity .25s}
+.world .moon button .tg{font-size:14px;transition:opacity .2s}.world:not(.near) .moon button .tg{visibility:hidden}
+.focus{position:relative;z-index:2;display:grid;grid-template-columns:52px minmax(0,440px) 52px;justify-content:center;align-items:center;gap:8px;direction:ltr;text-align:center}
+.focus>div{direction:rtl}[dir=ltr] .focus>div{direction:ltr}.focus h2{font-size:clamp(29px,2.6vw,38px);line-height:1.15}.focus p{color:var(--dim);line-height:1.35;min-height:1.35em;text-wrap:balance}
+.focus .act{display:flex;justify-content:center;align-items:center;gap:8px 22px;margin-top:10px;flex-wrap:wrap}.enter{background:var(--paper);color:#1d2036;border-radius:99px;padding:9px 26px;min-height:44px}.enter:hover{background:#fff}
+.turn{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}.turn:hover{background:#ffffff14}
+.hint{margin-top:8px;text-align:center;color:var(--dim);font-size:15px;transition:opacity .5s}.hint.off{opacity:0}
 
-/* עולם אחד */
+#app.in::before{content:"";position:fixed;inset:0;z-index:-1;background:#30355c94;pointer-events:none}
 .room{display:grid;grid-template-columns:minmax(240px,400px) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:start;padding-top:10px}
-.room>.orb{width:100%;position:sticky;top:32px;padding:16%;--x:47%;--y:18%;--t:12%}
+.room>.orb{width:100%;position:sticky;top:76px;padding:16%;--x:47%;--y:18%;--t:12%}
 .room .moon button{width:30%}
 .room h1{font-size:clamp(32px,3.6vw,52px);line-height:1.15}
 .lead{margin-top:8px;font-size:clamp(18px,1.5vw,21px);max-width:36em;text-wrap:pretty}
 .facts{margin-top:10px;color:var(--dim)}
 section{border-top:1px solid var(--line);padding:24px 0 34px;margin-top:30px}
 section+section{margin-top:0}
-h2{font-size:25px;line-height:1.3}
-h3{font-size:19px}
+.t-bigcom,.t-oyvey{font-family:K,H;font-size:1.42em;line-height:.95;letter-spacing:.01em;display:inline-block}.t-wartlv,.t-odmasho{font-family:A,H;font-size:1.06em;line-height:1.1;letter-spacing:.015em;display:inline-block}
+h2{font-weight:700;font-size:clamp(27px,2.7vw,36px);line-height:1.22;text-wrap:balance;max-width:22em;margin-bottom:8px}
+h2 u{text-decoration:none}
+.def u{text-decoration:none;padding-bottom:.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13C70 6 150 5 230 8s120 5 167-2' fill='none' stroke='%23e44932' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% .15em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.room h1,.focus h2{font-weight:700}.room>div{min-width:0}h1 .t-bigcom,h1 .t-oyvey,h1 .t-wartlv,h1 .t-odmasho,h2 .t-bigcom,h2 .t-oyvey,h2 .t-wartlv,h2 .t-odmasho{font-weight:400}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.nav button{padding:9px 16px;min-height:44px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}.nav button:hover{background:#ffffff14}section,.chap{scroll-margin-top:52px}
+.chap{border-top:1px solid var(--line);margin-top:34px;padding-top:26px}.chap .ch{color:var(--dim);margin:0 0 4px}.chap .mooncard{margin:0 0 40px}.chap section{border:0;margin:0;padding:0 0 38px}.chap section~section h2{font-size:clamp(20px,2vw,24px);line-height:1.3;margin-bottom:6px}
+.proc video{width:min(44%,300px);flex:none;aspect-ratio:1;object-fit:cover;border-radius:50%}
+h3{font-size:20px}
 .sub{max-width:38em;color:var(--dim);text-wrap:pretty}
 .go{display:inline-block;padding:8px 0}
 .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--w,170px),1fr));gap:22px 16px;margin-top:18px;align-items:start}
@@ -101,29 +131,27 @@ details h3{margin-top:18px}
 .flow{list-style:none;margin:20px 0 0;padding:0;max-width:640px}.flow li{display:grid;grid-template-columns:clamp(104px,30%,170px) minmax(0,1fr);gap:clamp(18px,4vw,34px);align-items:center;padding:16px 0}.flow li+li{border-top:1px solid var(--line)}
 .flow img{display:block;width:100%;max-height:150px;object-fit:contain}.flow span{display:block;color:var(--dim)}
 .stage .hd h2,.stage .hd p{margin:0}.stage .media{margin-top:16px}
-.stage.one{display:grid;grid-template-columns:clamp(200px,36%,250px) minmax(0,1fr);grid-template-areas:"v h" "v c";grid-template-rows:auto 1fr;gap:20px 32px}.stage.one .hd{grid-area:h}.stage.one .media{grid-area:v;margin:0;grid-template-columns:1fr}.stage.one .cols{grid-area:c;grid-template-columns:1fr;margin:0;align-content:start}
+.stage.one{display:grid;grid-template-columns:clamp(200px,36%,250px) minmax(0,1fr);align-items:start;grid-template-areas:"v h" "v c";grid-template-rows:auto 1fr;gap:20px 32px}.stage.one .hd{grid-area:h}.stage.one .media{grid-area:v;margin:0;grid-template-columns:1fr}.stage.one .cols{grid-area:c;grid-template-columns:minmax(0,1fr);margin:0;align-content:start}
 .stage.two .media{grid-template-columns:repeat(2,minmax(0,1fr))}.stage.many .media{grid-template-columns:repeat(3,minmax(0,1fr))}.stage:not(.one) figure{display:flex;flex-direction:column-reverse;justify-content:flex-end}.stage:not(.one) figcaption{margin:0 0 8px}
-@media(max-width:640px){.stage.one{grid-template-columns:56% minmax(0,1fr);grid-template-areas:"v h" "c c";grid-template-rows:none;gap:18px 16px}.stage.one .hd h2{font-size:24px;line-height:1.25}.stage.many .media{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.strand{list-style:none;margin:20px 0 14px;padding:0;max-width:760px}.strand li{display:grid;grid-template-columns:minmax(0,26%) minmax(0,1fr);gap:clamp(18px,4vw,34px);padding:20px 0;border-top:1px solid var(--line)}.strand li:first-child{border:0}.strand h3{margin:0;font-size:18px;font-weight:400}.strand p{margin:0}.strand s{color:var(--dim);text-decoration-color:#e44932;text-decoration-thickness:2px}.strand .yes{font-size:clamp(20px,2.4vw,23px);line-height:1.35;margin:4px 0 6px;text-wrap:balance}
+@media(max-width:640px){.nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.stage.one{grid-template-columns:50% minmax(0,1fr);grid-template-areas:"h h" "v c";grid-template-rows:none;gap:16px}.stage.many .media{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strand{list-style:none;margin:20px 0 14px;padding:0;max-width:760px}.strand li{display:grid;grid-template-columns:minmax(0,26%) minmax(0,1fr);gap:clamp(18px,4vw,34px);padding:20px 0;border-top:1px solid var(--line)}.strand li:first-child{border:0}.strand h3{margin:0;font-size:17px;font-weight:400}.strand p{margin:0}.strand s{color:var(--dim);text-decoration-color:#e44932;text-decoration-thickness:2px}.strand .yes{font-size:clamp(20px,2.2vw,24px);line-height:1.35;margin:4px 0 6px;text-wrap:balance}
 .inks{display:flex;gap:8px;margin:10px 0!important}.inks i{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}.inks i:last-child{width:14px;height:14px;align-self:flex-end}
 @media(max-width:640px){.strand li{grid-template-columns:1fr;gap:6px}}
 .versus{display:flex;flex-wrap:wrap;gap:14px 44px;margin:18px 0 4px}.versus p{margin:0}.versus span{display:block}.versus b{font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.2}
-.fine{list-style:none;margin:22px 0 22px;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}.fine b{display:block;font-weight:400;font-size:clamp(21px,2.6vw,26px);line-height:1.25;margin:2px 0 4px;text-wrap:balance}.fine p{margin:0}@media(max-width:640px){.fine{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}}
-.lang{list-style:none;margin:18px 0 0;padding:0;max-width:760px}.lang li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:clamp(16px,4vw,32px);align-items:center;padding:14px 0}.lang img{display:block;width:100%;border-radius:4px}.lang h3{margin:0 0 6px;font-size:clamp(20px,2.6vw,25px);font-weight:400;line-height:1.3}.lang p{margin:0;color:var(--dim)}@media(max-width:640px){.lang li{grid-template-columns:1fr;gap:12px;padding:16px 0}}
-.log{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 26px;margin-top:20px;max-width:760px}.log h3{margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--line);font-size:21px;font-weight:400}.log ul{list-style:none;margin:0;padding:0}.log li{padding:6px 0;line-height:1.4}
-.tracks{list-style:none;margin:8px 0 0;padding:0;max-width:760px}.tracks li{padding:24px 0;border-top:1px solid var(--line)}.tracks li:first-child{border:0}.tracks h3{margin:0;font-size:clamp(21px,2.6vw,25px);font-weight:400;line-height:1.3}.tracks .who{margin:4px 0 12px;font-size:15px;line-height:1.6;color:#ff9c87}.tracks div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.tracks div p{margin:0}
+.fine{list-style:none;margin:22px 0 22px;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}.fine b{display:block;font-weight:400;font-size:clamp(20px,2.2vw,24px);line-height:1.25;margin:2px 0 4px;text-wrap:balance}.fine p{margin:0}@media(max-width:640px){.fine{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}}
+.lang{list-style:none;margin:18px 0 0;padding:0;max-width:760px}.lang li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:clamp(16px,4vw,32px);align-items:center;padding:14px 0}.lang img{display:block;width:100%;border-radius:4px}.lang h3{margin:0 0 6px;font-size:clamp(20px,2.2vw,24px);font-weight:400;line-height:1.3}.lang p{margin:0;color:var(--dim)}@media(max-width:640px){.lang li{grid-template-columns:1fr;gap:12px;padding:16px 0}}
+.log{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 26px;margin-top:20px;max-width:760px}.log h3{margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--line);font-size:20px;font-weight:400}.log ul{list-style:none;margin:0;padding:0}.log li{padding:6px 0;line-height:1.4}
+.tracks{list-style:none;margin:8px 0 0;padding:0;max-width:760px}.tracks li{padding:24px 0;border-top:1px solid var(--line)}.tracks li:first-child{border:0}.tracks h3{margin:0;font-size:clamp(20px,2.2vw,24px);font-weight:400;line-height:1.3}.tracks .who{margin:4px 0 12px;font-size:16px;line-height:1.6;color:#ffb09e}.tracks div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.tracks div p{margin:0}
 @media(max-width:640px){.log{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.tracks div{grid-template-columns:1fr;gap:8px}}
 .plus{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(12px,2.6vw,30px);background:#eae5d9;border-radius:6px;padding:clamp(18px,4vw,36px);margin:18px 0 10px;max-width:760px;box-sizing:border-box}.plus img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.trio.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}.trio button{display:block;width:100%}.trio img{display:block;width:100%;border-radius:4px}
 @media(max-width:640px){.trio{gap:10px}.trio figcaption{font-size:14px;line-height:1.3}.trio:not(.two){grid-template-columns:repeat(2,minmax(0,1fr))}.trio:not(.two) figure:last-child{grid-column:1/-1}}
 .gets{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;text-align:center}.gets img{display:block;height:92px;margin:0 auto 12px}.gets b,.gets span{display:block;font-weight:400;text-wrap:balance}.gets span{color:var(--dim);line-height:1.4;margin-top:2px}
-.say{font-size:clamp(23px,3vw,30px);line-height:1.35;max-width:22em;margin:14px 0 8px;text-wrap:balance}@media(max-width:760px){.gets{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}}
+.say{font-size:clamp(20px,2.2vw,24px);line-height:1.35;max-width:22em;margin:14px 0 8px;text-wrap:balance}@media(max-width:760px){.gets{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}}
 .film li+li{margin-top:12px}
 .film li span{display:block;color:var(--dim)}
 .film>img{border-radius:3px;width:100%}.film>p{max-width:34em;text-wrap:pretty}
 
-/* בחירת לוחם */
-/* שירים */
 .songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 32px;margin-top:12px}
 .songs button{display:flex;align-items:center;gap:14px;width:100%;padding:8px 0}
 .songs img,.songs i{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
@@ -131,7 +159,6 @@ details h3{margin-top:18px}
 .songs small{display:block;font-size:15px;color:var(--dim)}
 .songs .on small{color:var(--red)}
 
-/* השיטה: הבלוקים האדומים והשחורים מהפוסטים */
 .bars{display:grid;gap:16px;margin-top:18px;max-width:720px}
 .bar2{display:flex;gap:6px;margin-top:4px}
 .bar2 span{background:var(--mark);color:#171717;border-radius:6px;padding:10px 4px;text-align:center;white-space:nowrap;line-height:1.3}.bar2 em{display:block;font-style:normal;font-size:15px}
@@ -139,7 +166,7 @@ details h3{margin-top:18px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
 .steps li{background:#12131f;border-radius:8px;padding:16px;margin-top:calc((3 - var(--s))*24px)}
 .steps li:last-child{background:var(--mark);color:#171717;--dim:#171717}
-.steps b{display:block;font-weight:400;font-size:30px;line-height:1}
+.steps b{display:block;font-weight:400;font-size:24px;line-height:1}
 .steps h3{margin-top:8px}.steps p{font-size:16px;line-height:1.45;margin-top:6px}
 .dna{margin:18px 0 10px;max-width:720px}
 .dna div{display:grid;grid-template-columns:120px 1fr;margin-top:3px}
@@ -147,7 +174,7 @@ details h3{margin-top:18px}
 .mooncard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:22px 0 4px;width:100%;background:#12131f66}.mooncard:hover{background:#12131fb0}.mooncard img{flex:none;width:92px;height:92px;object-fit:contain}.mooncard span{display:block}.mooncard u{display:block;margin-top:4px}
 .next{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);padding-top:24px;width:100%}
 .next img{width:92px;height:92px;object-fit:contain}
-.next b{display:block;font-weight:400;font-size:25px}
+.next b{display:block;font-weight:400;font-size:24px}
 .next:hover b{text-decoration:underline;text-underline-offset:5px}
 .reach{font-size:clamp(20px,2vw,27px);margin-top:26px}
 .reach>*{display:block;padding:9px 0;width:max-content;max-width:100%}
@@ -168,15 +195,13 @@ dialog::backdrop{background:#171717e6}
 dialog img,dialog video{max-width:94vw;max-height:88vh}
 .x{display:block;color:#f7f1e4;padding:8px 0;min-height:44px}
 
-@media(max-width:1050px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:54px;padding-top:24px}.world:last-child{grid-column:1/-1}.world .orb,.world:has(.moon) .orb{width:min(59%,250px)}.world .label{margin-top:76px}}
-@media(max-width:1000px){.room{grid-template-columns:1fr;gap:18px}.room>.orb{position:relative;top:0;width:min(94%,500px);padding:min(16%,90px);margin:auto}}
-@media(min-width:1001px){.room>.orb:has(.moon){width:88%;margin:auto}}
+@media(max-width:1000px){.room{grid-template-columns:minmax(0,1fr);gap:8px}.room>.orb{position:relative;top:0;width:min(94%,500px);padding:min(16%,90px);margin:auto}}
+@media(min-width:1001px){.room>.orb:has(.moon){width:88%;margin:0 auto}}
 @media(max-width:640px){
-  .wall{gap:34px 12px;padding-top:6px}
-  .world .orb{width:84%;margin-top:14%}.world .label{margin-top:calc(18% + 30px)}
-  .world:has(.moon) .orb{width:84%;--x:46%;--y:19%;--t:43%}.world .moon button span{font-size:13px}.world:has(.moon) .label{margin-top:calc(18% + 30px)}
-  .world:last-child .orb{width:calc(42% - 5px);margin-top:0}.world:last-child .label{margin-top:14px}
-  .room>.orb{width:100%;padding:14%}.room>.orb:has(.moon){padding:18%;margin-bottom:26px;--x:36%;--y:22%;--t:30%}.room .moon button{width:28%}
+  .home{padding-top:12px}.home .focus p{min-height:2.7em}.home .focus .act{gap:0;flex-direction:column}.home .focus .ig{min-height:40px}.hint{margin-top:0}
+  .turn{width:44px;height:44px}.focus{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}.nm{font-size:14px;white-space:normal;width:max-content;max-width:66px;line-height:1.1}.in .bar{gap:14px}.bar button{white-space:nowrap}.bar .back~[data-go]{overflow:hidden;text-overflow:ellipsis}.sys{min-height:270px}
+  
+  .room>.orb{width:52%;padding:3% 0}.room>.orb:has(.moon){width:58%;padding:5%;margin-bottom:14px;--x:62%;--y:16%;--t:16%}.room .moon button{width:36%}
   .steps{grid-template-columns:1fr!important}.steps li{margin-top:0!important}
   .dna div{grid-template-columns:86px 1fr!important}
   .media{--w:140px!important}
@@ -186,7 +211,29 @@ dialog img,dialog video{max-width:94vw;max-height:88vh}
   .pick{grid-template-columns:repeat(3,minmax(0,1fr))}
   .face.b:not(.raw){padding:16px 18px;gap:6px;font-size:15px;line-height:1.35}.face h2{font-size:24px}.face .job{font-size:16px}.face ul{gap:5px;margin:4px 0}
 }
-@media(prefers-reduced-motion:reduce){.flip .in{transition:none;animation:none}.world img{transition:none}.moon,.moon i,.orb .moon button span{animation:none}.moon{transform:translate(calc(var(--x)*var(--m,1)*-1),var(--t))}}
+
+.lesson h2{display:flex;align-items:baseline;gap:14px}.lesson h2 b{font-weight:400;font-size:44px;line-height:1;color:var(--red)}
+.lesson .sub{margin-top:6px}.lesson .one{max-width:250px;margin-top:18px}.lesson figure button{display:block;width:100%}
+.lesson video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:3px}
+.shots{display:grid;grid-template-columns:repeat(var(--n),minmax(0,190px));gap:18px 14px;margin-top:18px}.shots img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:3px}
+.swap{margin:22px 0 0;max-width:720px}.swap div{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.swap dt{color:var(--dim)}.swap dd{margin:0}.swap div:first-child dd{text-decoration:line-through;color:var(--dim)}
+.tplh{margin-top:26px}.tpl:not([dir]){text-align:start!important}.tpl{margin:10px 0 0;padding:16px 18px;max-width:720px;background:#12131f;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font:15px/1.55 Consolas,monospace}
+.cuts{margin-top:14px;max-width:720px}.cuts li{padding:14px 0;border-top:1px solid var(--line)}.cuts li:first-child{border:0}
+.shots .v{font-weight:400;padding:1px 9px;border-radius:4px;background:#12131f}.shots .yes .v{background:#3fa34d;color:#fff}.shots .yes img{outline:3px solid #3fa34d}.shots .no img{opacity:.62}
+.ui{display:grid;gap:22px;margin-top:18px}.ui img{width:100%;border-radius:6px}.rd{margin-top:28px}
+.lay{display:flex;align-items:center;gap:18px;margin-top:64px;padding:10px 0;scroll-margin-top:66px;border-bottom:1px solid var(--line)}.lay img{width:132px;height:132px;flex:none}.lay b{display:block;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-height:1.1}.lay p{margin:4px 0 0}.lay+section{border-top:0}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px;max-width:720px}.strip button{text-align:center}.strip img{display:block;width:100%;transition:transform .2s}.strip button:hover img{transform:translateY(-4px)}.strip b{display:block;font-weight:400;font-size:17px;line-height:1.25}
+.proc{display:flex;gap:24px;align-items:center;width:100%;text-align:start}.proc img{width:min(34%,190px);aspect-ratio:9/16;object-fit:cover;border-radius:4px;flex:none}.proc span{display:block}.proc span span{margin-top:8px}.proc b{display:block;font-weight:400;font-size:30px;line-height:1.2}.proc u{display:block;margin-top:14px}
+.vers,.used{display:grid;gap:22px;margin-top:20px;max-width:760px}.vers div,.used div{position:relative;margin:8px 0 6px}.vers img,.used img{display:block;width:100%;height:auto;border-radius:3px}
+.vers i{position:absolute;top:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #f6f1e4}.vers div::after{content:"";position:absolute;left:var(--p);top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--red)}.vers div:not([style*="--p"])::after{display:none}.vers i{left:var(--p);z-index:1}.vers div{direction:ltr;margin-left:0!important;margin-right:auto!important}.vers p b{font-weight:400;font-size:20px}
+.used div{direction:ltr}.used img{opacity:.34}.used img+img{position:absolute;inset:0;opacity:1;clip-path:inset(0 calc(100% - var(--a) - var(--w)) 0 var(--a))}.used i{position:absolute;inset-block:-4px;left:var(--a);width:var(--w);border:3px solid #f6f1e4;border-radius:4px}
+.note{margin-top:20px;max-width:720px;padding-inline-start:16px;border-inline-start:3px solid var(--red);font-size:20px}.note span{display:block;font-size:17px}
+.out s{text-decoration-color:var(--red);text-decoration-thickness:2px}.order{display:grid;gap:0;margin-top:14px;max-width:720px}.order li{display:flex;gap:18px;padding:12px 0;border-top:1px solid var(--line)}.order li:first-child{border:0}.order b{font-weight:400;font-size:24px;min-width:18px;color:var(--dim)}.order span{font-size:20px}.order small{display:block;font-size:17px;color:var(--dim)}
+.nine{margin-top:16px;max-width:760px}.nine li{border-top:1px solid var(--line)}.nine li:first-child{border:0}.nine button{display:flex;gap:18px;width:100%;padding:14px 0;text-align:start}.nine b{font-weight:400;font-size:34px;line-height:1;min-width:26px;color:var(--red)}.nine span{font-size:22px;line-height:1.3}.nine small,.nine em{display:block;font-size:17px;font-style:normal;line-height:1.45}.nine em{color:var(--dim)}.nine button:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.nine button:hover :is(small,em){text-decoration:none}
+.who{margin:16px 0 0;max-width:720px}.who div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.who div:first-child{border:0}.who dt{font-size:20px}.who dd{margin:0}
+.chk{margin-top:10px;max-width:720px;list-style:none;padding:0}.chk li{padding:9px 0;padding-inline-start:30px;position:relative}.chk li::before{content:"";position:absolute;inset-inline-start:0;top:14px;width:15px;height:15px;border:2px solid var(--dim);border-radius:3px}
+@media(max-width:640px){.lay{gap:12px;margin-top:48px}.lay img{width:104px;height:104px}.who div{grid-template-columns:1fr;gap:2px}.strip{gap:2px}.strip b{font-size:14px}.proc{gap:16px}.proc b{font-size:25px}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none;animation:none}.world .orb,.sun img{animation:none}.moon,.moon i,.orb .moon button .tg,.focus .in{animation:none}.moon{transform:translate(calc(var(--x)*var(--m,1)*-1),var(--t))}}
 </style>
 </head>
 <body>
@@ -202,7 +249,6 @@ try{en=en||localStorage.getItem("portfolio_lang")==="en"}catch{}
 const t=(he,e)=>en?e:he;
 const O="_docimg/", OM="_media/", D="v2/img/", M="v2/media/";
 
-/* אבני הבניין */
 const vid=(src,poster,full,he,e)=>`<figure><button data-full="${full||src}" aria-label="${t("לנגן עם סאונד","Play with sound")}: ${t(he,e)}"><video src="${src}" poster="${poster}" muted loop playsinline preload="none"></video></button><figcaption>${t(he,e)}</figcaption></figure>`;
 const v2=(id,he,e)=>vid(M+id+"_bg.mp4",D+id+"_poster.webp",M+id+"_src.mp4",he,e);
 const pic=(src,alt,cap)=>`<figure><button data-full="${src}" aria-label="${alt}"><img loading="lazy" src="${src}" alt="${alt}"></button>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
@@ -210,14 +256,20 @@ const hero=(k,n)=>`<figure><button data-hero="${k}" aria-label="${n}"><img loadi
 const media=(items,w,tall)=>`<div class="media ${tall?"tall":""}" style="--w:${w||170}px">${items.join("")}</div>`;
 const cols=a=>`<div class="cols">${a.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>`;
 const more=(label,html)=>`<details><summary>${label}</summary>${html}</details>`;
-const topic=(h,sub,html)=>`<section><h2>${h}</h2>${sub?`<p class="sub">${sub}</p>`:""}${html}</section>`;
+/* כותרת = ההחלטה. *כוכביות* = הקו האדום. התווית הקצרה (nav) משמשת לקפיצה בתוך העמוד */
+const HEAD={"Warm ring": ["הסיפור עבר לזירה, אז *האור התחמם*", "The story moved to the ring, so *the light warmed up*"], "Two settings in one video": ["אותו ביג, *סביבה חדשה*", "Same BIG, *a new setting*"], "Rap and metal": ["בקליפ, *השיר מוביל*", "In a music video, *the song leads*"], "Comic noir": ["נכנס נבל, אז *ירדנו לחושך*", "A villain came in, so *we went dark*"], "All the settings together": ["אותן דמויות, *בכל הסביבות*", "The same characters, *in every setting*"], "Old broadcast": ["ככה התחלנו, *בשידור ישן*", "This is how we started: *an old broadcast*"], "The 80/20 rule": ["הרעיון לוקח 20% מהזמן, והוא *80% מהעבודה*", "The idea takes 20% of the time, and it is *80% of the work*"], "What it looks like: Nitz & Peldus": ["טיל נפל ליד הדירה שלי, ו*יצא מזה קומיקס*", "A missile fell near my apartment, and *it became a comic*", "ניץ ופלדוס", "Nitz & Peldus"], "3+1 steps": ["אתם כותבים לAI כמו ש*מחפשים בגוגל*", "You write to AI *the way you search Google*"], "The DNA": ["הAI לא יודע *מי אתם*", "AI doesn't know *who you are*"], "The format changes. North stays.": ["הפורמט משתנה. *הצפון נשאר.*", "The format changes. *North stays.*", "הצפון", "North"], "Every good conversation can become a brick": ["כל שיחה טובה יכולה להפוך *ללבנה*", "Every good conversation can become *a brick*", "הלבנה", "The brick"], "Where AI comes in": ["מה מחכה לבליין *לפני הערב*", "What's waiting *before the night*"], "The videos": ["הסרטון מספר *מה קרה בסיפור*", "The video tells *what happened in the story*"], "Character select": ["לכל הרפתקה *דרך אחרת לבחור*", "Every adventure has *its own way to choose*"], "The characters": ["לכל דמות *קלף משלה*", "Every character has *its own card*"], "What it does, in three steps": ["הוא לומד, מזקק *ועובד*", "It learns, distils *and works*", "איך הוא עובד", "How it works"], "A minute on what it does": ["המשפך *בדקה אחת*", "The Funnel *in one minute*", "הסרטון", "The film"], "DNA first": ["מה שיש לעסק עובר *חמש תחנות*", "What a business has goes through *five stations*", "הDNA", "The DNA"], "The brand book becomes a bible": ["הברנדבוק הופך *לבייבל*", "The brand book becomes *a bible*", "הבייבל", "The bible"], "Down to the last detail": ["הDNA יורד *עד הפרט האחרון*", "The DNA goes *down to the last detail*", "הפרטים", "The details"], "How do you know it's precise enough?": ["איך יודעים שהוא *מספיק מדויק*?", "How do you know it's *precise enough*?", "המבחן", "The test"], "And what you get": ["תוכנית, רעיונות, ו*דוח שאפשר להבין*", "A plan, ideas, and *a report you can read*", "מה מקבלים", "What you get"], "Good compared to what?": ["טוב *ביחס למה*?", "Good *compared to what*?", "המספרים", "The numbers"], "Example: a neighbourhood pizzeria": ["דוגמה: *פיצרייה שכונתית*", "Example: *a neighbourhood pizzeria*", "הפיצרייה", "The pizzeria"], "Pick a fighter": ["15 לוחמים, *בחרו אחד*", "15 fighters, *pick one*"], "The cards": ["כל קלף מסתובב *לזהב*", "Every card *turns to gold*"], "The album": ["האלבום *של המשחק*", "*The game's* album"], "From nothing to a brand, one decision after another": ["74 החלטות *נרשמו ביומן*", "74 decisions *went into a log*", "ההחלטות", "The decisions"], "What we researched": ["קודם חקרנו, *אחר כך החלטנו*", "We researched first, *then decided*", "המחקר", "The research"], "And the open space": ["המקום הפנוי היה *תרבות*", "The open space was *culture*", "המקום הפנוי", "The open space"], "One language: name, mark, slogan and slang": ["השם, הסימן והסלוגן *הם שפה אחת*", "The name, mark and slogan are *one language*", "השפה", "The language"], "Which plus?": ["ציירנו 14 פלוסים, *אחד ננעל*", "We drew 14 pluses, *one was locked*", "הפלוס", "The plus"], "The poster": ["פוסטר אחד *שכל דבר נבדק מולו*", "One poster *everything is checked against*"], "Three tests before we lock": ["שלוש בדיקות *לפני שנועלים*", "Three tests *before we lock*", "הבדיקות", "The tests"], "Four formats, one brand": ["ארבעה פורמטים, *מותג אחד*", "Four formats, *one brand*", "הפורמטים", "The formats"]};
+const HE={"זירה חמה": "Warm ring", "שתי סביבות בסרטון אחד": "Two settings in one video", "ראפ ומטאל": "Rap and metal", "נואר קומיקס": "Comic noir", "כל הסביבות ביחד": "All the settings together", "שידור ישן": "Old broadcast", "חוק ה80/20": "The 80/20 rule", "ככה זה נראה: ניץ ופלדוס": "What it looks like: Nitz & Peldus", "3+1 מדרגות": "3+1 steps", "הDNA": "The DNA", "הפורמט משתנה. הצפון נשאר.": "The format changes. North stays.", "כל שיחה טובה יכולה להפוך ללבנה": "Every good conversation can become a brick", "איפה הAI נכנס": "Where AI comes in", "הסרטונים": "The videos", "בחירת דמות": "Character select", "הדמויות": "The characters", "מה הוא עושה, בשלושה צעדים": "What it does, in three steps", "דקה על מה שהוא עושה": "A minute on what it does", "קודם הDNA": "DNA first", "הברנדבוק הופך לבייבל": "The brand book becomes a bible", "עד הפרט האחרון": "Down to the last detail", "איך יודעים שהוא מספיק מדויק?": "How do you know it's precise enough?", "ומה מקבלים": "And what you get", "טוב ביחס למה?": "Good compared to what?", "דוגמה: פיצרייה שכונתית": "Example: a neighbourhood pizzeria", "בחרו דמות": "Pick a fighter", "הקלפים": "The cards", "האלבום": "The album", "מאפס למותג, החלטה אחרי החלטה": "From nothing to a brand, one decision after another", "מה חקרנו": "What we researched", "והמקום הפנוי": "And the open space", "שפה אחת: שם, סימן, סלוגן וסלנג": "One language: name, mark, slogan and slang", "איזה פלוס?": "Which plus?", "הפוסטר": "The poster", "שלוש בדיקות לפני שנועלים": "Three tests before we lock", "ארבעה פורמטים, מותג אחד": "Four formats, one brand"};
+const mark=s=>s.replace(/\*(.+?)\*/,"<u>$1</u>");
+const h2=l=>{const x=HEAD[l]||HEAD[HE[l]];return x?mark(t(x[0],x[1])):l};
+const navName=l=>{const x=HEAD[l]||HEAD[HE[l]];return x&&x[2]?t(x[2],x[3]):l};
+const title=w=>`<span class="t-${w.id}">${w.name()}</span>`;
+const topic=(h,sub,html)=>`<section data-nav="${navName(h)}"><h2>${h2(h)}</h2>${sub?`<p class="sub">${sub}</p>`:""}${html}</section>`;
 const stage=(h,vids,why,same,up)=>{
   // סרטון אחד: השם עולה לכותרת, והסרטון גדול לידה. שניים ומעלה: השם מעל כל סרטון
   const one=vids.length===1, name=one?vids[0].match(/<figcaption>(.*?)<\/figcaption>/)[1]:"";
-  return `<section class="stage ${one?"one":vids.length===2?"two":"many"}"><div class="hd"><h2>${h}</h2>${one?`<p class="dim">${name}</p>`:""}</div>${media(one?[vids[0].replace(/<figcaption>.*?<\/figcaption>/,"")]:vids,170,1)}<div class="cols"><div><h3>${t("למה המראה הזה","Why this look")}</h3><p>${why}</p></div><div><h3>${t("מה שומר עליו אחיד","What keeps it consistent")}</h3><p>${same}</p></div><div><h3>${t("מה השתדרג בעבודה","What we upgraded")}</h3><p>${up}</p></div></div></section>`};
+  return `<section data-nav="${h}" class="stage ${one?"one":vids.length===2?"two":"many"}"><div class="hd"><h2>${h2(h)}</h2><p class="dim">${h}${one?" · "+name:""}</p></div>${media(one?[vids[0].replace(/<figcaption>.*?<\/figcaption>/,"")]:vids,170,1)}<div class="cols"><div><p>${why}</p><details><summary>${t("מה נשמר ומה השתדרג","What stayed and what improved")}</summary><h3>${t("מה שומר עליו אחיד","What keeps it consistent")}</h3><p>${same}</p><h3>${t("מה השתדרג בעבודה","What we upgraded")}</h3><p>${up}</p></details></div></div></section>`};
 const link=(u,he,e)=>`<a class="go" href="${u}" target="_blank" rel="noopener">${t(he,e)}</a>`;
 
-/* נתונים */
 const FIGHTERS=[
  ["bigcom","BIG.COM","BIG.COM","היל תל-אביבי · מנהל-על",71,62,90],["referee","השופט","The Referee","המאכף השקט",86,75,58],["boxman","הבוקסמן","Boxman","האלוף",93,100,75],
  ["yashar","ישר","Yashar","הפתרון · הבוגד",79,75,80],["icon","האייקון","The Icon","אקרובט אווירי",82,67,86],["alterego","אלטר איגו","Alter Ego","המפיקה הראשית",75,62,82],
@@ -253,32 +305,32 @@ const HEROES={
 const moonCard=(id,b,p)=>`<button class="next mooncard" data-go="${id}"><img src="${planet(ALL.find(m=>m.id===id))}" alt=""><span><b>${b}</b><span class="dim">${p}</span><u>${MOONS.some(m=>m.id===id)?t("לירח","To the moon"):t("לסדרה","To the series")}</u></span></button>`;
 const phone=(img,he,e,url)=>`<figure>${img}<figcaption>${t(he,e)}<br>${link(url,"לדף החי ↗","Live page ↗")}</figcaption></figure>`;
 
-/* העולמות. הסדר והתמונות כמו בקיר, והשמות מותאמים למי שמבקר מבחוץ */
 const AGENTS=["moti", "ortal", "shlomo", "bracha", "dima", "hila", "ezra", "mazal", "nabil", "nissim", "noa", "shiri"];
 const WORLDS=[
 {id:"bigcom",ig:"wow.big.comm",name:()=>"BIG.COM",line:()=>t("סדרת רשת על היאבקות וחיי לילה בתל אביב","A web series on wrestling and Tel Aviv nightlife"),
- lead:()=>t("סדרת היאבקות על חיי הלילה של תל אביב. הדמויות נשארות אותן דמויות. המראה מתחלף, וכל החלפה כזאת היא החלטה שלנו.","A wrestling series about Tel Aviv nightlife. The characters stay the same. The look changes, and every change is our decision."),
- facts:()=>t("2 עונות · 15 דמויות · 4 מראות · 76 גרסאות לסרטון אחד","2 seasons · 15 characters · 4 looks · 76 versions of one video"),
- body:()=>stage(t("זירה חמה","Warm ring"),[v2("big_fight","הקרב על הכבוד","The Fight for Honour")],t("הסיפור יצא מהמשרד לזירה, אז הנואר פינה מקום לאור חם של אולם. בחרנו את המראה לפי שוט אחד שאהבנו, והתאמנו אליו את כל השאר.","The story left the office for the ring, so noir made way for warm arena light. We picked the look from one shot we loved, and matched everything else to it."),t("אור חם אחד לאורך כל הקרב. השופט יצא בתאורה אחרת, אז תיקנו אותו.","One warm light through the whole fight. The referee came out lit differently, so we fixed him."),t("הקצב מגיע מקאטים על הביט ומפאנלים של קומיקס, במקום מהילוך איטי ומהקפאות.","The rhythm comes from cuts on the beat and comic panels, instead of slow motion and freeze frames."))
- +stage(t("שני מראות בסרטון אחד","Two looks in one video"),[v2("big_mayor","ראש העיר","The Mayor")],t("כאן המראה מתחלף באמצע. מסיבת העיתונאים בנואר, והטריילר של ראש העיר בשפה של הקליפ, כדי שדמות חדשה תיכנס בגדול.","Here the look switches halfway. The press conference is noir, and the Mayor's trailer speaks the music video's language, so a new character makes an entrance."),t("אותו שיר רץ מההתחלה ועד הסוף, ומחבר בין שני המראות.","The same song runs from start to finish and ties the two looks together."),t("הנואר הקודם היה חשוך מדי, אז הבהרנו אותו. והמוזיקה נשארת גם מתחת לדיבור.","The earlier noir was too dark, so we brightened it. And the music stays under the dialogue."))
- +stage(t("ראפ ומטאל","Rap and metal"),[v2("big_giagia","הקליפ עם גיאגיא","The music video with Giagia")],t("קליפ הוא לא פרק. כאן השיר מוביל, אז עברנו למראה בהיר וחם, עדשה רחבה ומסכות.","A music video isn't an episode. Here the song leads, so we moved to a bright, warm look, a wide lens and masks."),t("ביג עם אותו כובע, אותם משקפיים ואותה חליפה. העולם סביבו התחלף.","BIG wears the same cap, glasses and tracksuit. The world around him changed."),t("הצבע הראשון היה כבד מדי, אז חזרנו למראה נקי. וכל פזמון קיבל שפה משלו.","The first colour grade was too heavy, so we went back to a clean look. And every chorus got its own language."))
+ def:()=>t("הדמויות נשארות. <u>הסביבה מתחלפת.</u>","The characters stay. <u>The setting changes.</u>"),
+ lead:()=>t("סדרת היאבקות על חיי הלילה של תל אביב. הדמויות נראות תמיד אותו דבר. המקום, האור והצבע סביבן משתנים לפי הסיפור.","A wrestling series about Tel Aviv nightlife. The characters always look the same. The place, light and colour around them change with the story."),
+ facts:()=>t("2 עונות · 15 דמויות · 4 סביבות · 76 גרסאות לסרטון אחד","2 seasons · 15 characters · 4 settings · 76 versions of one video"),
+ body:()=>stage(t("זירה חמה","Warm ring"),[v2("big_fight","הקרב על הכבוד","The Fight for Honour")],t("הסיפור יצא מהמשרד לזירה, אז הנואר פינה מקום לאור חם של אולם. בחרנו את האור לפי שוט אחד שאהבנו, והתאמנו אליו את כל השאר.","The story left the office for the ring, so noir made way for warm arena light. We picked the light from one shot we loved, and matched everything else to it."),t("אור חם אחד לאורך כל הקרב. השופט יצא בתאורה אחרת, אז תיקנו אותו.","One warm light through the whole fight. The referee came out lit differently, so we fixed him."),t("הקצב מגיע מקאטים על הביט ומפאנלים של קומיקס, במקום מהילוך איטי ומהקפאות.","The rhythm comes from cuts on the beat and comic panels, instead of slow motion and freeze frames."))
+ +stage(t("שתי סביבות בסרטון אחד","Two settings in one video"),[v2("big_mayor","ראש העיר","The Mayor")],t("כאן הסביבה מתחלפת באמצע. מסיבת העיתונאים בנואר, והטריילר של ראש העיר בשפה של הקליפ, כדי שדמות חדשה תיכנס בגדול.","Here the setting switches halfway. The press conference is noir, and the Mayor's trailer speaks the music video's language, so a new character makes an entrance."),t("אותו שיר רץ מההתחלה ועד הסוף, ומחבר בין שתי הסביבות.","The same song runs from start to finish and ties the two settings together."),t("הנואר הקודם היה חשוך מדי, אז הבהרנו אותו. והמוזיקה נשארת גם מתחת לדיבור.","The earlier noir was too dark, so we brightened it. And the music stays under the dialogue."))
+ +stage(t("ראפ ומטאל","Rap and metal"),[v2("big_giagia","הקליפ עם גיאגיא","The music video with Giagia")],t("קליפ הוא לא פרק. כאן השיר מוביל, אז עברנו לאור בהיר וחם, עדשה רחבה ומסכות.","A music video isn't an episode. Here the song leads, so we moved to bright, warm light, a wide lens and masks."),t("ביג עם אותו כובע, אותם משקפיים ואותה חליפה. העולם סביבו התחלף.","BIG wears the same cap, glasses and tracksuit. The world around him changed."),t("הצבע הראשון היה כבד מדי, אז חזרנו לצבע נקי. וכל פזמון קיבל שפה משלו.","The first colour grade was too heavy, so we went back to clean colour. And every chorus got its own language."))
  +stage(t("נואר קומיקס","Comic noir"),[v2("big_lognvim","לא גונבים מהביג","No stealing from BIG"),v2("big_baba","סטורי · באבא לובר","Story · Baba Lover")],t("נכנס נבל, והסיפור עבר מהזירה למשרד חשוך. אז ירדנו מהאולם המואר אל נואר של קומיקס.","A villain came in, and the story moved from the ring to a dark office. So we left the bright arena for comic noir."),t("הסטורי של באבא לובר ממשיך את הסרטון: אותו חושך, אותו פחם ואותה מוזיקה.","Baba Lover's story carries on from the video: same darkness, same charcoal, same music."),t("הסרטון עבר 76 גרסאות. מה שהחלטנו בדרך הפך לסקיל עריכה, והסרטונים הבאים מתחילים ממנו.","The video went through 76 versions. What we decided along the way became an editing skill, and the next videos start from it."))
- +stage(t("כל המראות ביחד","All the looks together"),[v2("big_series","טריילר הסדרה","The series trailer")],t("כל הפרקים נפגשים בטריילר אחד, אז השארנו לכל פרק את המראה שלו.","All the episodes meet in one trailer, so we let each one keep its own look."),t("שיר אחד לכל הטריילר, וכותרות שיושבות תמיד על אותו קו.","One song for the whole trailer, and titles that always sit on the same line."),t("הסקילים התאחדו לסקיל אחד, עם כלל אחד: לא מערבבים מראות בלי כוונה.","The skills merged into one, with one rule: never mix looks without meaning to."))
+ +stage(t("כל הסביבות ביחד","All the settings together"),[v2("big_series","טריילר הסדרה","The series trailer")],t("כל הפרקים נפגשים בטריילר אחד, אז השארנו לכל פרק את הסביבה שלו. הדמויות זהות בכולם.","All the episodes meet in one trailer, so we let each one keep its own setting. The characters are the same in all of them."),t("שיר אחד לכל הטריילר, וכותרות שיושבות תמיד על אותו קו.","One song for the whole trailer, and titles that always sit on the same line."),t("הסקילים התאחדו לסקיל אחד, עם כלל אחד: לא מערבבים סביבות בלי כוונה.","The skills merged into one, with one rule: never mix settings without meaning to."))
  +stage(t("שידור ישן","Old broadcast"),[
    v2("big_dj","מאחורי העמדה","Behind the decks"),v2("big_telegram","טלגרם יונייטד","Telegram United"),v2("big_cage","קרב כלוב","Cage fight"),v2("big_s2trailer","הקרב על המסילה · טריילר","Battle on the Tracks · trailer"),
    vid(OM+"big_v1.mp4",O+"big_v1_poster.jpg",OM+"big_v1_src.mp4","קאט אנרגיה","Energy cut"),vid(OM+"big_episode.mp4",O+"big_episode_poster.jpg","","פרק מלא · המנהל הכתום","Full episode · The Orange Manager")],t("ככה התחלנו. רצינו היאבקות שנראית כאילו הוקלטה מהטלוויזיה בשנות ה80, אז בחרנו אור חם, אולם ענק ומרקם של קלטת.","This is where we started. We wanted wrestling that looks taped off an 80s TV, so we chose warm light, a huge arena and tape texture."),t("קבענו לכל דמות איך היא נראית, איך היא מדברת ומה אסור לשנות בה.","For every character we set how they look, how they talk and what can't be changed."),t("כשביקשנו מהAI גם את המרקם הישן, הדמות השתנתה. מאז המרקם נכנס רק בעריכה.","When we asked the AI for the old texture too, the character changed. Since then, texture goes in only at the edit."))
  +moonCard("wartlv",t("הירח הוא המשחק של הסדרה","The moon is the series' game"),t("WAR TLV, משחק לחימה: 15 לוחמים, 15 קלפי אספנות ו7 שירים. בוחרים דמות ונכנסים לעולם.","WAR TLV, a fighting game: 15 fighters, 15 collectible cards and 7 songs. Pick a character and step in."))},
 {id:"lecture",ig:"peled_lior",name:()=>t("השיטה","The method"),line:()=>t("שיבוץ החלטות\nמדויקות","Setting precise\ndecisions in place"),
- def:()=>t("שיבוץ החלטות מדויקות, עד שנהיה מזה עולם","Setting precise decisions in place, until they become a world"),
+ def:()=>t("שיבוץ <u>החלטות מדויקות</u>, עד שנהיה מזה עולם","Setting <u>precise decisions</u> in place, until they become a world"),
  lead:()=>t("הAI מבצע. הדמיון מחליט. והספציפיות דואגת שמה שבראש שלך הוא מה שמגיע ללב של מי שמסתכל.","AI executes. Imagination decides. And specificity makes sure that what's in your head is what reaches the heart of whoever is looking."),
  body:()=>topic(t("חוק ה80/20","The 80/20 rule"),t("מה נשאר אצל היוצר, ומה עובר לAI.","What stays with the creator, and what moves to AI."),
    `<div class="bars">${[["משמעות היצירה","The meaning of the work",80],["זמן היצירה","The time it takes",20]].map(([h,e,n])=>`<div><p>${t(h,e)}</p><div class="bar2"><span style="flex:${n}"><em>${t("הוויב","The vibe")}</em> ${n}%</span><span style="flex:${100-n}"><em>${t("הביצוע","Execution")}</em> ${100-n}%</span></div></div>`).join("")}</div>`
    +cols([[t("הוויב נשאר אצל היוצר","The vibe stays with the creator"),t("הרעיון, הסגנון, הקומפוזיציה והשפה. הם רוב המשמעות, ולוקחים מעט מהזמן.","The idea, the style, the composition and the language. They're most of the meaning, and take little of the time.")],
     [t("הביצוע עובר לAI","The execution moves to AI"),t("נכון, הקראפט הוא החלק הסקסי, אבל יש שם הרבה שומן להוריד.","True, craft is the sexy part, but there's a lot of fat to trim there.")],
     [t("והטאץ' של האומן?","And the artist's touch?"),t("משבצים בביצוע החלטות מדויקות: הרגש, הצבע, הזווית, ומה לא.","You set precise decisions into the execution: the feeling, the colour, the angle, and what to leave out.")]]))
- +topic(t("ככה זה נראה: ניץ ופלדוס","What it looks like: Nitz & Peldus"),t("במלחמה מול איראן נפל טיל ליד הדירה שלי. הייתי צריך להוציא את זה איכשהו, אז ישבתי על קומיקס. זאת הייתה הפעם הראשונה שעבדתי עם AI ברצף.","During the war with Iran a missile fell near my apartment. I had to get it out somehow, so I sat down and made a comic. It was the first time I worked with AI non-stop."),
+ +topic(t("ככה זה נראה: ניץ ופלדוס","What it looks like: Nitz & Peldus"),t("במלחמה מול איראן. הייתי צריך להוציא את זה איכשהו, וזאת הייתה הפעם הראשונה שעבדתי עם AI ברצף.","During the war with Iran. I had to get it out somehow, and it was the first time I worked with AI non-stop."),
    `<div class="versus"><p><span class="dim">${t("ביד","By hand")}</span><b>${t("לפחות חודש","At least a month")}</b></p><p><span class="dim">${t("עם AI","With AI")}</span><b>${t("שלושה ימים","Three days")}</b></p></div><div class="trio">${[["nitz_1","השיחה על הספה","The talk on the couch"],["nitz_2","הריצה החוצה","Running outside"],["nitz_3","אברהם הוסטל","Abraham Hostel"]].map(x=>pic(`${D}${x[0]}.webp`,t(x[1],x[2]),t(x[1],x[2]))).join("")}</div><p class="say">${t("הAI לא יודע שהאזעקה התחילה מאוחר. רק אני יודע.","AI doesn't know the siren started late. Only I know.")}</p>`)
- +topic(t("3+1 מדרגות","3+1 steps"),t("כשכותבים לAI כמו שמחפשים בגוגל, יוצא כמו של כולם. אז שלוש מדרגות בונות את ההודעה הראשונה, ואחת סוגרת את השיחה לסקיל. למשל, פוסטר להופעה של להקת פאנק.","Write to AI the way you search Google and you get what everyone gets. So three steps build the first message, and one closes the conversation into a skill. For example, a gig poster for a punk band."),
+ +topic(t("3+1 מדרגות","3+1 steps"),t("ואז יוצא כמו של כולם. שלוש מדרגות בונות את ההודעה הראשונה, ואחת סוגרת את השיחה לסקיל. למשל, פוסטר להופעה של להקת פאנק.","And you get what everyone gets. Three steps build the first message, and one closes the conversation into a skill. For example, a gig poster for a punk band."),
    `<ol class="steps">${[
     ["1","מטרת העל","מי אתם, מה אתם רוצים ליצור, ומה זה צריך להשיג.","להקת פאנק שמנגנת בעברית, ופוסטר שיביא קהל חדש.","The goal","Who you are, what you want to make, and what it should achieve.","A punk band that plays in Hebrew, and a poster to bring a new crowd."],
     ["2","מי עושה מה?","מה אתם שומרים לעצמכם, ומה משחררים לAI.","הרעיון, השפה והבחירה אצלכם. למצוא דוגמאות ולהכין גרסאות, אצלו.","Who does what?","What you keep, and what you hand to AI.","The idea, the language and the choice are yours. Finding examples and making versions is its job."],
@@ -293,7 +345,8 @@ const WORLDS=[
    more(t("הכלים","The tools"),`<p class="dim ltr">Claude Code · Codex · Gemini · VEO · Kling · Seedance · ElevenLabs · Playwright · ffmpeg · HTML5 Canvas · GitHub Pages</p>`))},
 
 {id:"oyvey",ig:"oy.vey.roll",name:()=>"OY VEY",line:()=>t("ערבי מבוכים ודרקונים בתל אביב","Dungeons & Dragons nights in Tel Aviv"),
- lead:()=>t("ערבי מבוכים ודרקונים בברים של תל אביב. הAI עובד אצלנו לפני הערב, כדי שהבליין ייכנס לסיפור עוד לפני שהוא דורך בדלת.","Dungeons & Dragons nights in Tel Aviv bars. We use AI before the night itself, so people are inside the story before they walk through the door."),
+ def:()=>t("הסיפור מתחיל <u>לפני שנכנסים לבר</u>","The story starts <u>before you walk into the bar</u>"),
+ lead:()=>t("ערבי מבוכים ודרקונים בברים של תל אביב. הAI עובד אצלנו לפני הערב.","Dungeons & Dragons nights in Tel Aviv bars. We use AI before the night itself."),
  facts:()=>t("2 ערבים שנמכרו עד הסוף · 4 דפים חיים · 33 דמויות","2 sold-out nights · 4 live pages · 33 characters"),
  body:()=>topic(t("איפה הAI נכנס","Where AI comes in"),"",cols([
    [t("פרסומים","Ads"),t("סרטון AI לכל ערב, שמספר מה קרה בסיפור ולא מה קורה באירוע.","An AI video for every night, telling what happened in the story, not what's on at the event.")],
@@ -313,14 +366,15 @@ const WORLDS=[
    +`<h3>${t("מדרגות הבאמפים","The Bumps Stairs")}</h3><div class="crew">${AGENTS.map(x=>hero("madregot_"+x,x.toUpperCase())).join("")}</div>`)},
 
 {id:"mashpech",name:()=>t("המשפך","The Funnel"),line:()=>t("בניית DNA לעסקים\nהתוצר: עוד משו","Brand DNA for businesses\nThe result: OD MASHO"),
- lead:()=>t("המשפך הוא כלי שבניתי לעסקים. הוא קורא את מה שכבר יש לעסק, שואל את מה שחסר, ומזקק מזה DNA: מי אתם, איך אתם מדברים ומה מייחד אתכם. משם הוא אומר מה לפרסם, מתי ולמה.","The Funnel is a tool I built for businesses. It reads what a business already has, asks for what's missing, and distils it into DNA: who you are, how you talk and what sets you apart. From there it tells you what to post, when and why."),
- body:()=>moonCard("odmasho",t("הירח הוא מותג שבנינו במשפך","The moon is a brand we built in the Funnel"),t("OD MASHO, שיחות בר על עיצוב ומוזיקה. התחלנו בלי פוסטים ובלי נתונים, וקודם בנינו לו DNA.","OD MASHO, bar talks on design and music. We started with no posts and no data, and built its DNA first."))
+ def:()=>t("קודם <u>הDNA</u>, ואז כל השאר","First <u>the DNA</u>, then everything else"),
+ lead:()=>t("כלי שבניתי לעסקים. הוא לומד מה מייחד אתכם, ואז אומר מה לפרסם, מתי ולמה.","A tool I built for businesses. It learns what sets you apart, then tells you what to post, when and why."),
+ body:()=>topic(t("דקה על מה שהוא עושה","A minute on what it does"),t("אותו סרט בשתי שפות. באנגלית קוראים לו specifici.ai. לחיצה פותחת עם סאונד.","The same film in two languages. In English it's called specifici.ai. Tap for sound."),
+   media((f=>en?f.reverse():f)([v2("mashpech_film","המשפך · עברית","המשפך · Hebrew"),v2("mashpech_film_en","specifici.ai · אנגלית","specifici.ai · English")]),220,1))
+ +moonCard("odmasho",t("הירח הוא מותג שבנינו במשפך","The moon is a brand we built in the Funnel"),t("OD MASHO, שיחות בר על עיצוב ומוזיקה. התחלנו בלי פוסטים ובלי נתונים, וקודם בנינו לו DNA.","OD MASHO, bar talks on design and music. We started with no posts and no data, and built its DNA first."))
  +topic(t("מה הוא עושה, בשלושה צעדים","What it does, in three steps"),"",cols([
    [t("1. לומד","1. Learns"),t("פוסטים, תמונות ומספרים נכנסים כמו שהם, ושיחה אחת משלימה את מה שרק אתם יודעים.","Posts, photos and numbers go in as they are, and one conversation fills in what only you know.")],
    [t("2. מזקק","2. Distils"),t("מכל זה יוצא DNA אחד, שכל החלטה נבדקת מולו.","All of it becomes one DNA that every decision is checked against.")],
    [t("3. עובד","3. Works"),t("תוכנית לחודש, רעיונות לתוכן, ודוח שמסביר מה עבד ומה עושים עכשיו.","A monthly plan, content ideas, and a report on what worked and what to do now.")]]))
- +topic(t("דקה על מה שהוא עושה","A minute on what it does"),t("אותו סרט בשתי שפות. באנגלית קוראים לו specifici.ai. לחיצה פותחת עם סאונד.","The same film in two languages. In English it's called specifici.ai. Tap for sound."),
-   media((f=>en?f.reverse():f)([v2("mashpech_film","המשפך · עברית","המשפך · Hebrew"),v2("mashpech_film_en","specifici.ai · אנגלית","specifici.ai · English")]),220,1))
  +topic(t("קודם הDNA","DNA first"),t("סל ערכים קבוע: איך המותג מדבר, איך הוא נראה, איך הוא מתנהג, וגם מה אסור לו. כל מה שבא אחר כך יוצא ממנו.","A fixed basket of values: how the brand talks, looks and behaves, and also what it never does. Everything after that comes from here."),`<ol class="flow">${[
    ["מה שכבר יש לך","פוסטים, תמונות, נתונים. נכנס כמו שהוא.","What you already have","Posts, photos, numbers. In as it is."],
    ["סינון","רק מה שאפשר לסמוך עליו ממשיך.","Filter","Only what you can trust goes on."],
@@ -348,16 +402,16 @@ const WORLDS=[
    ["דוח שאפשר להבין","מה עבד, ומה עושים עכשיו.","A report you can read","What worked, and what to do now."],
    ["שוק ומתחרים","ואיפה נשאר לך מקום.","Market and competitors","And where there's room for you."]].map((x,i)=>`<li><img loading="lazy" src="${D}machine_out${i+1}.webp" alt=""><b>${t(x[0],x[2])}</b><span>${t(x[1],x[3])}</span></li>`).join("")}</ul>`)
  +topic(t("טוב ביחס למה?","Good compared to what?"),"",`<p class="say">${t("מספר לבד לא אומר כלום. אז כל מספר יוצא עם משהו להשוות אליו.","A number alone says nothing. So every number comes with something to compare it to.")}</p>`)
- +topic(t("דוגמה: פיצרייה שכונתית","Example: a neighbourhood pizzeria"),"",`<p class="say">${t("שני המתחרים הכי קרובים שלה בכלל לא היו פיצריות.","Its two closest competitors weren't pizzerias at all.")}</p><p class="dim">${t("גם הקהל היה שונה ממה שחשבו, ומזה יצא סרטון שעבד.","The crowd wasn't who they thought either, and that became a video that worked.")}</p>`)},
+ +topic(t("דוגמה: פיצרייה שכונתית","Example: a neighbourhood pizzeria"),"",`<p class="say">${t("שני המתחרים הכי קרובים שלה בכלל לא היו פיצריות.","Its two closest competitors weren't pizzerias at all.")}</p><p class="dim">${t("גם הקהל היה שונה ממה שחשבו.","The audience was different from what they thought, too.")}</p>`)},
 
 {id:"career",ig:"peled_lior",name:()=>t("קשר","Contact"),line:()=>t("פרויקט? תפקיד? ספרו לי","A project? A role? Tell me"),
  lead:()=>t("אם זה עדיין אצלך בראש, זה בדיוק מה שאני עושה.","If it's still in your head, that's exactly what I do."),
  body:()=>`<div class="reach"><a class="ltr" href="mailto:liorpeled93@gmail.com">liorpeled93@gmail.com</a><button class="dim" data-copy>${t("להעתיק את המייל","Copy email")}</button><a class="ltr" href="tel:+972548036035">054-8036035</a></div>`}
 ];
-/* הירחים. לא על הקיר לבד, אלא סביב העולם שלהם */
 const MOONS=[
 {id:"wartlv",of:"bigcom",img:"planet-wartlv",tag:"WAR TLV",ig:"wow.big.comm",name:()=>t("WAR TLV המשחק","WAR TLV, the game"),line:()=>t("משחק לחימה עם הדמויות של ביג","A fighting game with BIG's characters"),
- lead:()=>t("יצרתי משחק לחימה שמחבר בין הדמויות של ביג לקהל, בצורה ישירה: כל צופה בוחר דמות ונכנס לעולם.","I made a fighting game that connects BIG's characters straight to the audience: every viewer picks a fighter and steps into the world."),
+ def:()=>t("כל צופה <u>בוחר דמות</u> ונכנס לעולם","Every viewer <u>picks a fighter</u> and steps into the world"),
+ lead:()=>t("משחק לחימה עם הדמויות של ביג.","A fighting game with BIG's characters."),
  facts:()=>t("15 לוחמים · 15 קלפים · 7 שירים","15 fighters · 15 cards · 7 songs"),
  body:()=>moonCard("bigcom",t("חיפשתם את ביג.קום הסדרה?","Looking for BIG.COM, the series?"),t("הסרטונים, הדמויות והסיפור נמצאים בעולם של ביג.","The videos, the characters and the story live in BIG's world."))
  +topic(t("בחרו דמות","Pick a fighter"),t("לחיצה פותחת קלף עם הנתונים של הלוחם.","Tap a fighter for the card and stats."),`<div class="pick">${FIGHTERS.map((f,i)=>`<button data-fighter="${i}"><img loading="lazy" src="${D}war3_portraits/${f[0]}.webp" alt=""><span>${t(f[1],f[2])}</span></button>`).join("")}</div>`)
@@ -365,10 +419,13 @@ const MOONS=[
    `<div class="media" style="--w:120px">${CARD.map((c,i)=>`<button data-card="${i}" aria-label="${t("קלף","Card")} ${i+1}"><img loading="lazy" src="${card(i,"n")}" alt=""></button>`).join("")}</div>`
    +more(t("האריזה והלוח המלא","The pack and the full board"),media(["pack_mock","pack_front","pack_back","board"].map((x,i)=>pic(`${D}cards/${x}.webp`,t(["אריזה","חזית","גב","לוח הקולקציה"][i],["Pack","Front","Back","Collection board"][i]))),170)))
  +topic(t("האלבום","The album"),t("לכל דמות קול.","Every character gets a voice."),`<div class="songs">${SONGS.map(s=>`<button data-song="${OM}song_${s[0]}.mp4">${s[1]?`<img loading="lazy" src="${O}fighter_${s[1]}.jpg" alt="">`:"<i></i>"}<span>${t(s[2],s[3])}<small data-role="${s[4]}">${s[4]||t("לנגן","Play")}</small></span></button>`).join("")}</div>`)},
-{id:"odmasho",of:"mashpech",img:"moon-odmasho",tag:"OD MASHO",ig:"od.mashoo",name:()=>"OD MASHO",
- lead:()=>t("מותג לשיחות בר על עיצוב ומוזיקה בתל אביב. בנינו אותו במשפך מאפס, וכאן אפשר לראות איך: מה חקרנו, מה הבנו מזה, ואיך כל הבנה נהייתה כלל.","A brand for bar talks on design and music in Tel Aviv. We built it from scratch in the Funnel, and here you can see how: what we researched, what we learned, and how every insight became a rule."),
+{id:"odmasho",of:"mashpech",img:"moon-odmasho",tag:"OD MASHO",ig:"od.mashoo",name:()=>"OD MASHO",line:()=>t("מותג לשיחות בר על עיצוב ומוזיקה","A brand for bar talks on design and music"),
+ def:()=>t("מותג שלם מאפס, <u>החלטה אחרי החלטה</u>","A whole brand from zero, <u>one decision at a time</u>"),
+ lead:()=>t("שיחות בר על עיצוב ומוזיקה בתל אביב. את המותג בנינו במשפך.","Bar talks on design and music in Tel Aviv. We built the brand in the Funnel."),
  facts:()=>t("4 כיווני מחקר · 15 עמודי אינסטגרם · 74 החלטות ביומן","4 research directions · 15 Instagram pages · 74 decisions logged"),
- body:()=>topic(t("מאפס למותג, החלטה אחרי החלטה","From nothing to a brand, one decision after another"),t("כל החלטה נרשמה ביומן, כדי שלא נתחיל ממנה מחדש. אלה 18 מתוך ה74.","Every decision went into a log, so we never start over from it. These are 18 of the 74."),`<div class="log">${[
+ body:()=>topic(t("הפוסטר","The poster"),t("מהצורה הראשונה ועד הפוסטר שננעל.","From the first shape to the poster we locked."),`<div class="trio">${[
+   ["od_step1","צורה וצבע","Shape and colour"],["od_step2","נכנסים הפחם והפלוס","Charcoal and the plus come in"],["od_step3","הפוסטר שננעל","The locked poster"]].map(x=>pic(`${D}${x[0]}.webp`,t(x[1],x[2]),t(x[1],x[2]))).join("")}</div>`)
+ +topic(t("מאפס למותג, החלטה אחרי החלטה","From nothing to a brand, one decision after another"),t("כל החלטה נרשמה ביומן, כדי שלא נתחיל ממנה מחדש. אלה 18 מתוך ה74.","Every decision went into a log, so we never start over from it. These are 18 of the 74."),`<div class="log">${[
    ["המותג","The brand",[["הנושא מתחלף, המותג נשאר","The topic changes, the brand stays"],["ערב בבר, לא שיעור","A night at a bar, not a lesson"],["יוצאים מהמסך ונפגשים","Off the screen, face to face"]]],
    ["הקול","The voice",[["מדברים בגובה העיניים","We talk at eye level"],["פריק אחד כל פעם","One freak at a time"],["לא מבקשים \"עקבו\"","We never ask for a \"follow\""]]],
    ["הפלוס","The plus",[["עובד גם לבד, בלי השם","Works alone, without the name"],["צורה פשוטה וברורה","A simple, clear shape"],["לא מופיע בכל מקום","Doesn't show up everywhere"]]],
@@ -386,19 +443,208 @@ const MOONS=[
    ["od_l2","הפלוס ממשיך הלאה","כל ערב הוא עוד אחד, אז הראשון נקרא OD+01. גם בקרוסלה הפלוס פותח כל פרק: + הבר, + הבמה, + הפיסות.","The plus keeps going","Every night is one more, so the first is called OD+01. In the carousel the plus opens every chapter too: + the bar, + the stage, + the pieces."],
    ["od_l3","הסלוגן מתחיל מהשם","OD MASHO TO EXPLORE. עוד משהו לגלות. השם הוא חצי מהמשפט, אז מי שזוכר את הסלוגן זוכר גם אותנו.","The slogan starts with the name","OD MASHO TO EXPLORE. One more thing to explore. The name is half the sentence, so whoever remembers the slogan remembers us."],
    ["od_l4","פריק, במקום מומחה","ככה מדברים בבר. מי שעל הבמה הוא \"פריק אחד כל פעם\", והקהל הוא \"פריקים כמוכם\". מילה אחת, והבמה והקהל באותו גובה.","A freak, not an expert","That's how people talk at a bar. On stage it's \"one freak at a time\", and the crowd is \"freaks like you\". One word, and the stage and the crowd are on the same level."]].map(x=>{const [k,w]=en?x.slice(3):x.slice(1,3);return `<li><img loading="lazy" src="${D}${x[0]}.webp" alt=""><div><h3>${k}</h3><p>${w}</p></div></li>`}).join("")}</ol>`)
- +topic(t("איזה פלוס?","Which plus?"),t("ציירנו 14 צורות, ובדקנו אותן עד 16 פיקסלים, הגודל של אייקון קטן בדפדפן.","We drew 14 shapes and tested them down to 16 pixels, the size of a tiny browser icon."),
+ +topic(t("איזה פלוס?","Which plus?"),t("בדקנו כל צורה עד 16 פיקסלים, הגודל של אייקון קטן בדפדפן.","We tested every shape down to 16 pixels, the size of a tiny browser icon."),
    `<div class="plus" role="img" aria-label="${t("14 צורות של פלוס, אחת באדום","14 plus shapes, one in red")}">${Array.from({length:14},(_,i)=>`<img loading="lazy" src="${D}plus_${i+1}.svg" alt="">`).join("")}</div><p class="dim">${t("האדום הוא זה שננעל.","The red one is the one we locked.")}</p>`)
- +topic(t("הפוסטר","The poster"),t("מהצורה הראשונה ועד הפוסטר שכל דבר נבדק מולו.","From the first shape to the poster everything is checked against."),`<div class="trio">${[
-   ["od_step1","צורה וצבע","Shape and colour"],["od_step2","נכנסים הפחם והפלוס","Charcoal and the plus come in"],["od_step3","הפוסטר שננעל","The locked poster"]].map(x=>pic(`${D}${x[0]}.webp`,t(x[1],x[2]),t(x[1],x[2]))).join("")}</div>`)
  +topic(t("שלוש בדיקות לפני שנועלים","Three tests before we lock"),"",`<div class="trio">${[
    ["od_t1","בשחור ולבן בלבד. הצורה מחזיקה גם בלי צבע?","In pure black and white. Does the shape hold without colour?"],["od_t2","מקרוב. מרגישים נייר ופחם?","Up close. Can you feel paper and charcoal?"],["od_t3","בגודל של תמונה קטנה בפיד. עדיין מזהים?","At the size of a tiny feed image. Can you still tell what it is?"]].map(x=>pic(`${D}${x[0]}.webp`,t(x[1],x[2]),t(x[1],x[2]))).join("")}</div>`)
  +topic(t("ארבעה פורמטים, מותג אחד","Four formats, one brand"),t("פוסטר, קרוסלה, קליפ וריל. הפורמט משתנה, הDNA נשאר.","Poster, carousel, clip and reel. The format changes, the DNA stays."),
    media([pic(D+"odmasho_master.webp",t("הפוסטר הראשי","Master poster"),t("הפוסטר הראשי","Master poster")),pic(D+"odmasho_olami.webp",t("פוסטר לערב הראשון","Poster for the first night"),t("הערב הראשון","The first night")),v2("odmasho_end","קליפ","Clip"),v2("odmasho_zohar","ריל 01","Reel 01")],170,1)
    +media([pic(D+"odmasho_strip.webp",t("קרוסלת ההשקה","Launch carousel"),t("קרוסלת ההשקה","Launch carousel"))],280))}];
-const ALL=[...WORLDS,...MOONS];
+const shots=(a,n)=>`<div class="shots" style="--n:${n||a.length}">${a.map(([k,h,e])=>pic(`${D}learn/${k}.webp`,t(h,e),t(h,e))).join("")}</div>`;
+const votes=a=>`<div class="shots" style="--n:4">${a.map(([k,v,h,e])=>pic(`${D}learn/${k}.webp`,t(h,e),`<b class="v">${[t("לא","No"),t("כן","Yes"),t("ירד","Dropped"),t("נשמר","Kept")][v]}</b> ${t(h,e)}`).replace("<figure>",`<figure class="${["no","yes","no","kept"][v]}">`)).join("")}</div>`;
+const lesson=(n,h,intro,html,why,you)=>`<section class="lesson"><h2><b>${n}</b>${h}</h2><p class="sub">${intro}</p>${html}<div class="cols"><div><h3>${t("למה זה עובד","Why it works")}</h3><p>${why}</p></div><div><h3>${t("איך עושים את זה","How to do it")}</h3><p>${you}</p></div></div></section>`;
+const TPL=`START FRAME: The attached image is the reference for the character, the place and the light. Where the text and the image disagree, the image wins.
+CHARACTER: [who, material, colours, clothes, the one detail that is only theirs]
+PLACE AND LIGHT: [where, what time, one light source]
+CAMERA: [still or moving, how close]
+ACTION: [one thing that happens]
+DIALOGUE: [exact words, language, type of voice]
+FORMAT: vertical 9:16, one continuous take, 8 seconds
+NEGATIVE: [what must not appear]`;
+const LAYERS=[["הליבה","The core","הסיפור","The story","הכל מתחיל ממשפט אחד.","It all starts with one sentence."],
+ ["שכבה 2","Layer 2","הדמויות","The characters","מי מספר, ועל מי.","Who tells it, and about whom."],
+ ["שכבה 3","Layer 3","המראה","The look","איך העולם שלהם נראה.","What their world looks like."],
+ ["שכבה 4","Layer 4","התנועה","The motion","קודם מסדרים, ורק אז מזיזים.","First put it in order, then make it move."],
+ ["הקליפה","The crust","הגימור","The finish","חותכים, ושומרים את מה שלמדנו.","Cut, and keep what we learned."]];
+const layer=k=>{const l=LAYERS[k-1];return `<header class="lay" id="lay${k}" data-k="${k}"><img src="${D}learn/layer_${k}.webp" alt=""><div><span class="dim">${t(l[0],l[1])}</span><b>${t(l[2],l[3])}</b><p class="dim">${t(l[4],l[5])}</p></div></header>`};
+const strip=()=>`<div class="strip">${LAYERS.map((l,i)=>`<button data-lay="${i+1}"><img src="${D}learn/layer_${i+1}.webp" alt=""><b>${t(l[2],l[3])}</b></button>`).join("")}</div>`;
+const STEPS=[["making","סיפור במשפט אחד","מי, מה קרה, ומה נשאר פתוח.","חבר מבין בלי הסבר.","A story in one sentence","Who, what happened, and what stays open.","a friend gets it without an explanation."],
+ ["images","כמה מראות שונים","אותה דמות, בכל פעם בסגנון אחר לגמרי.","יש מראה אחד שחוזרים אליו.","A few different looks","The same character, each time in a completely different style.","there is one look you keep coming back to."],
+ ["making","כן או לא, ולמה","משפט אחד על כל תמונה.","רואים מה חוזר בכל ה\"כן\".","Yes or no, and why","One sentence about every image.","you see what repeats in every \"yes\"."],
+ ["images","דף דמות","מלפנים, מהצד ומאחור, עם הבעות ופרטים מקרוב.","הפנים זהות בכל המבטים.","A character sheet","Front, side and back, with expressions and close details.","the face is the same in every view."],
+ ["making","סטוריבורד","תמונה אחת לכל רגע, ודף הדמות מצורף לכל בקשה.","הסיפור עובר בלי מילים.","A storyboard","One image per moment, with the character sheet attached to every request.","the story works without words."],
+ ["images","מתקנים דבר אחד","\"אל תשנה כלום, רק את...\"","אין מה לתקן בתמונה.","Fix one thing","\"Change nothing, only...\"","there is nothing left to fix in the image."],
+ ["making","קול, ואז וידאו","מקליטים את הטקסט. אחר כך התמונה היא הפריים הראשון, וכותבים רק מה זז.","יש שתי שניות טובות בכל קליפ.","Voice, then video","Record the text. Then the image is the first frame, and you write only what moves.","every clip has two good seconds."],
+ ["editing","עריכה","בוחרים רגעים, מחברים לפי הסיפור, ומקצרים.","אין שוט שאפשר להוריד.","The edit","Pick moments, join them by the story, and shorten.","there is no shot left to drop."],
+ ["making","שומרים את ההחלטות","מה עבד, מה נפסל, ולמה.","הסרטון הבא לא מתחיל מאפס.","Keep the decisions","What worked, what got rejected, and why.","the next video doesn't start from zero."]];
+const stepsText=()=>STEPS.map((s,i)=>`${i+1}. ${t(s[1],s[4])}: ${t(s[2],s[5])}\n   ${t("ממשיכים כש","Move on when ")}${t(s[3],s[6])}`).join("\n");
+const ASK=[["כמה מראות שונים","A few different looks",`הדמות: [מי, חומר, צבעים, הפרט שהוא רק שלה]
+תן לי 4 תמונות של אותה דמות.
+כל תמונה בסגנון אחר לגמרי.
+אם שתיים יצאו כמעט אותו דבר, זה כישלון.`,`CHARACTER: [who, material, colours, the one detail that is only theirs]
+Give me 4 images of the same character.
+Each one in a completely different style.
+If two come out almost the same, that is a failure.`],
+ ["דף דמות","A character sheet",`דף אחד של הדמות בתמונה המצורפת.
+גוף מלא: מלפנים, מהצד ומאחור.
+שלוש הבעות. שני פרטים מקרוב.
+רקע אפור נקי, אור אחיד, בלי טקסט.`,`One sheet of the character in the attached image.
+Full body: front, side and back.
+Three expressions. Two close details.
+Clean grey background, even light, no text.`],
+ ["תיקון אחד","One fix",`תערוך את התמונה המצורפת.
+הכל נשאר בדיוק אותו דבר.
+תשנה רק את [דבר אחד]: [איך הוא צריך להיראות].`,`Edit the attached image.
+Everything stays exactly the same.
+Change only [one thing]: [how it should look].`]];
+const copyText=k=>k==="note"?NOTE():k==="steps"?stepsText():/^ask/.test(k)?t(ASK[+k[3]][2],ASK[+k[3]][3]):TPL;
+const pair=(k,a,b)=>`<div class="shots" style="--n:2">${pic(D+"learn/fix_"+k+"_a.webp",t(a[0],a[1]),`<b class="v">${t("לפני","Before")}</b> ${t(a[0],a[1])}`)}${pic(D+"learn/fix_"+k+"_b.webp",t(b[0],b[1]),`<b class="v">${t("אחרי","After")}</b> ${t(b[0],b[1])}`)}</div>`;
+const PROCS=[["making","learn/noga_f3","איך עושים סרטון","How a video is made","הסרטון של ניסים הקרפדה, מהמשפט הראשון ועד גרסה 42.","The video of Nissim the toad, from the first sentence to version 42.","10 שלבים · מהסיפור ועד הסקיל","10 steps · from the story to the skill","process"],
+ ["images","","איך מייצרים את הדימויים","How the images are made","הסבב שלנו: מבקשים, בוחרים, ומתקנים דבר אחד בכל פעם.","Our round: ask, choose, and fix one thing at a time.","5 שלבים · 3 בקשות להעתקה","5 steps · 3 requests to copy","images"],
+ ["editing","","איך עורכים סרטון","How a video is edited","אותו סרטון, מהצד של העריכה: מה נכנס, מה ירד ולמה.","The same video, from the editing side: what went in, what came out, and why.","6 שלבים · עד גרסה 42","6 steps · up to version 42","editing"]];
+WORLDS.splice(WORLDS.findIndex(w=>w.id==="career"),0,{id:"process",ig:"peled_lior",name:()=>t("איך בונים עולם","How it's built"),line:()=>t("שיעור פתוח, מהרעיון ועד העריכה","An open lesson, from the idea to the edit"),
+ def:()=>t("שיעור פתוח: <u>ככה אנחנו עובדים</u>, מהרעיון ועד העריכה","An open lesson: <u>this is how we work</u>, from the idea to the edit"),
+ lead:()=>t("לומדים מעבודה אמיתית שלנו. בכל שלב רואים מה ניסינו, מה בחרנו ומה נפסל, ואז איך עושים את זה לבד. לא צריך ניסיון קודם בAI.","You learn from real work of ours. At every step you see what we tried, what we chose and what got rejected, and then how to do it yourself. No AI experience needed."),
+ body:()=>topic(t("הסרטון הראשון שלכם, <u>בתשעה צעדים</u>","Your first video, <u>in nine steps</u>"),t("אפשר לעשות את הכל לבד, עם צ'אט אחד שיוצר תמונות ומחולל וידאו. לחיצה על צעד פותחת את השיעור שלו.","You can do all of it yourself, with one chat that makes images and a video generator. Tap a step to open its lesson."),
+  `<ol class="nine">${STEPS.map((s,i)=>`<li><button data-go="${s[0]}"><b>${i+1}</b><span>${t(s[1],s[4])}<small>${t(s[2],s[5])}</small><em>${t("ממשיכים כש","Move on when ")}${t(s[3],s[6])}</em></span></button></li>`).join("")}</ol><button class="go" data-tpl="steps"><u>${t("להעתיק את הצעדים","Copy the steps")}</u></button>`)
+ +topic(t("השיעורים, <u>דרך עבודה אחת</u>","The lessons, <u>through one piece of work</u>"),t("כולם על אותו סרטון: ניסים הקרפדה מדווח על נוגה שנעלמה.","All about the same video: Nissim the toad reports on Noga, who vanished."),"")+PROCS.map(p=>`<section><button class="proc" data-go="${p[0]}"><video muted loop playsinline preload="metadata" src="${M}win/${p[8]}.mp4"></video><span><b>${t(p[2],p[3])}</b><span>${t(p[4],p[5])}</span><span class="dim">${t(p[6],p[7])}</span><u>${t("לפתוח","Open it")}</u></span></button></section>`).join("")});
+const EXTRA=[{id:"making",of:"process",proc:1,img:"planet-process",name:()=>t("איך עושים סרטון","How a video is made"),
+ lead:()=>t("ניסים הוא קרפדה מלבד שמגישה חדשות לילה. הסרטון שלו נמשך 20 שניות, והגיע לגרסה 42. כאן רואים איך הוא נבנה, שכבה אחרי שכבה, כולל מה שנפסל בדרך.","Nissim is a felt toad who hosts the late-night news. His video runs 20 seconds and reached version 42. This is how it was built, layer by layer, including what got rejected."),
+ body:()=>`<section class="lesson"><h2>${t("קודם התוצאה","First, the result")}</h2><p class="sub">${t("לחיצה פותחת עם סאונד. כדאי לראות פעם אחת לפני שממשיכים.","Tap for sound. Worth watching once before you go on.")}</p><div class="one">${v2("oy_frog","ניסים הקרפדה · מהדורת חדשות","Nissim the toad · the evening news")}</div></section>`+strip()
+ +layer(1)+lesson(1,t("הסיפור במשפט אחד","The story in one sentence"),t("לפני תמונה אחת, כתבנו מה קורה: מישהי אמרה \"רק לרגע\", ונעלמה מהמסיבה. ניסים מדווח.","Before a single image, we wrote down what happens: someone said \"just one minute\" and vanished from the party. Nissim reports."),"",
+  t("זאת מטרת העל. כשהסיפור ברור, קל לדעת איזה שוט נכנס ואיזה יורד.","This is the goal. When the story is clear, it's easy to tell which shot stays and which goes."),
+  t("כותבים משפט אחד: מי, מה קרה, ומה השאלה שנשארת פתוחה.","Write one sentence: who, what happened, and which question stays open."))
+ +layer(2)+lesson(2,t("הדמות","The character"),t("בפעם הראשונה תיארנו בובת צפרדע עם עיניים עגולות ופה רחב. הAI החזיר צפרדע שכולם כבר מכירים. אז הפסקנו לתאר סוג, והתחלנו לתאר מישהו.","The first time, we described a frog puppet with round eyes and a wide mouth. The AI gave back a frog everybody already knows. So we stopped describing a type, and started describing someone."),
+  shots([["frog_v1","1. צפרדע שכבר מכירים","1. A frog we already know"],["frog_v2","2. קרפדה, אבל ישנונית","2. A toad, but sleepy"],["frog_v3","3. הסוודר עוד חיוור","3. The cardigan is still pale"],["frog_v4","4. זה ניסים","4. That's Nissim"]])
+  +`<dl class="swap"><div><dt>${t("במקום","Instead of")}</dt><dd>${t("בובת צפרדע","A frog puppet")}</dd></div><div><dt>${t("כתבנו","We wrote")}</dt><dd>${t("קרפדה מלבד בצבע זית, עפעפיים כבדים, גבה אחת מורמת, חצי חיוך של מי שיודע משהו, סוודר אדום אכול עש ועגיל כסף קטן","A moss-olive felt toad, heavy eyelids, one raised eyebrow, a knowing half-smirk, a moth-eaten red cardigan and one small silver ring")}</dd></div></dl>`,
+  t("זאת אומנות הספציפיות. כשלא בוחרים, הAI נותן את התשובה הכי נפוצה. כל פרט כאן עונה על שאלה אחת: מה עושה אותו שלנו?","This is the art of specificity. When you don't choose, AI gives the most common answer. Every detail here answers one question: what makes him ours?"),
+  t("מסתכלים על התמונה שנייה אחת. אם היא מזכירה דמות מוכרת, מחליפים פרטים עד שהיא מפסיקה.","Look at the image for one second. If it reminds you of a known character, change details until it stops."))
+ +lesson(3,t("הבחירה","Choosing"),t("כשיש עשרות תמונות, קל ללכת לאיבוד. אז בנינו עמוד פשוט: תמונה אחת על המסך, כן או לא, ושורה אחת שמסבירה למה. בסבב הראשון עברנו על 41 תמונות. 16 נשארו.","With dozens of images it's easy to get lost. So we built a simple page: one image on screen, yes or no, and one line that says why. In the first round we went through 41 images. 16 stayed."),
+  `<div class="ui">${pic(D+"learn/ui_yes.webp",t("עמוד הבחירה, תמונה שקיבלה כן","The selection page, an image that got a yes"),t("כן, עם הסיבה: \"זאת הנראות הכי טובה מבחינת פנים עד עכשיו\"","Yes, with the reason: \"the best face so far\""))}${pic(D+"learn/ui_no.webp",t("עמוד הבחירה, תמונה שקיבלה לא","The selection page, an image that got a no"),t("לא. הריבועים הקטנים הם כל התמונות: ירוק נשאר, אדום ירד","No. The small squares are all the images: green stays, red goes"))}</div>`,
+  t("הAI מביא הרבה אפשרויות, ואנחנו בוחרים. ה\"למה\" הוא החלק החשוב: הוא חוזר לAI, והסבב הבא כבר מתחיל ממנו.","AI brings many options, and we choose. The \"why\" is the important part: it goes back to the AI, and the next round starts from it."),
+  t("לא צריך עמוד מיוחד. שמים את התמונות בתיקייה, ורושמים ליד כל אחת כן או לא וסיבה אחת. אפשר גם לבקש מהAI לבנות עמוד כזה.","You don't need a special page. Put the images in a folder, and next to each write yes or no and one reason. You can also ask the AI to build a page like this."))
+ +lesson(4,t("נוגה, מהתחלה ועד הסוף","Noga, start to finish"),t("נוגה היא האלפית שנעלמת. לא חיפשנו תמונה אחת מושלמת. בכל סבב סגרנו דבר אחד: קודם מראה, אחר כך פנים, ואז בגדים.","Noga is the elf who disappears. We didn't look for one perfect image. Each round settled one thing: first the look, then the face, then the clothes."),
+  `<h3 class="rd">${t("סבב 1: איזה מראה?","Round 1: which look?")}</h3>`+votes([["noga_film",2,"אסתטיקה טובה, הדמות פחות","Nice aesthetic, weaker character"],["noga_ink",3,"דיו, לכרזות","Ink, for posters"],["noga_party",0,"מסיבה בווידאו ביתי","Home video party"],["noga_cctv",1,"מצלמת אבטחה. הזווית והדמות עובדות","Security camera. The angle and the character work"]])
+  +`<h3 class="rd">${t("סבב 2: אילו פנים?","Round 2: which face?")}</h3><p class="dim">${t("אותו מקום ואותה מצלמה. התחלפו השיער, החיוך והחצאית.","Same place, same camera. The hair, the smile and the skirt changed.")}</p>`+votes([["noga_f1",0,"תלתלים וחיוך רך","Curls and a soft smile"],["noga_f2",0,"גלים וצחוק","Waves and a laugh"],["noga_f3",1,"חצי אפרו וחצי חיוך","Semi-afro and a half smile"],["noga_f4",0,"תלתלים פרועים, ביישנית","Wild curls, shy"]])
+  +`<h3 class="rd">${t("סבב 3: איזו תלבושת?","Round 3: which outfit?")}</h3>`+votes([["noga_a",2,"מיני מעור","Leather mini"],["noga_b",2,"טול","Tulle"],["noga_c",1,"חצאית ארוכה עם שסע","Long skirt with a slit"],["noga_d",2,"קפלים ושרשרת","Pleats and a chain"]])
+  +`<h3 class="rd">${t("מחברים את הבחירות","Putting the choices together")}</h3>`+shots([["noga_f3","הפנים מסבב 2","The face from round 2"],["noga_c","התלבושת מסבב 3","The outfit from round 3"],["noga_final","דף הדמות הסופי","The final character sheet"],["noga_interview","נוגה בראיון שבסרטון","Noga in the video's interview"]]),
+  t("ככל שיש יותר החלטות בתוך הדמות, היא יותר שלנו. ומי שמחליט על דבר אחד בכל פעם, יודע מה בדיוק עבד.","The more decisions inside the character, the more it's ours. And when you decide one thing at a time, you know exactly what worked."),
+  t("בכל סבב שואלים שאלה אחת, ומחליטים רק עליה, גם אם עוד דברים התחלפו בתמונה. בסוף מבקשים תמונה אחת שמחברת: הפנים מכאן, הבגדים משם.","Ask one question per round, and decide only on that, even if other things changed in the image. At the end, ask for one image that combines them: the face from here, the clothes from there."))
+ +layer(3)+lesson(5,t("המראה של ניסים","Nissim's look"),t("אותה דמות, ארבעה עולמות. שמנו אותם זה ליד זה, ורק אז בחרנו.","Same character, four worlds. We put them side by side, and only then chose."),
+  shots([["look_film","פילם חם. ירד","Warm film. Dropped"],["look_ink","דיו. נשמר לקלפים","Ink. Kept for cards"],["look_kiosk","ליד הקיוסק. רעיון טוב, נראה ערוך מדי","By the kiosk. Good idea, looks too edited"],["look_vhs","קלטת וידאו. נבחר","Video tape. Chosen"]]),
+  t("ראינו שכל מה שנראה מוקלט ואמיתי עבד לנו, ומה שנראה כמו הפקה נפל. מאותו רגע זה היה חוק לכל הסרטון. ככה נולד DNA.","We saw that whatever looked taped and real worked for us, and whatever looked like a production fell flat. From then on it was a rule for the whole video. That's how DNA is born."),
+  t("מבקשים כמה מראות שונים באמת, ולא ארבע גרסאות של אותו דבר. ליד כל אחד כותבים כן או לא, ולמה.","Ask for looks that are truly different, not four versions of one. Next to each, write yes or no, and why."))
+ +lesson(6,t("דף הדמות","The character sheet"),t("תמונה אחת שמראה את ניסים מלפנים, מהצד ומאחור, עם הבעות ופרטים מקרוב. ממנה יצאו פריימי הפתיחה של האולפן.","One image that shows Nissim from the front, the side and the back, with expressions and close details. The studio's opening frames came out of it."),
+  shots([["sheet","דף הדמות","The character sheet"],["start_wide","פריים פתיחה רחב","Wide opening frame"],["start_close","פריים פתיחה קרוב","Close opening frame"]]),
+  t("הAI לא זוכר את הדמות משוט לשוט. הדף זוכר בשבילו, ולכן ניסים נשאר ניסים.","AI doesn't remember the character from shot to shot. The sheet remembers for it, so Nissim stays Nissim."),
+  t("אחרי שבחרתם דמות, מבקשים דף אחד עם כמה זוויות והבעות על רקע נקי. מצרפים אותו לכל בקשה חדשה.","Once you've picked a character, ask for one sheet with several angles and expressions on a clean background. Attach it to every new request."))
+ +layer(4)+lesson(7,t("הסטוריבורד","The storyboard"),t("כל שוט התחיל כתמונה. סידרנו את התמונות לפי הסיפור, עוד לפני שמשהו זז.","Every shot started as an image. We put the images in story order before anything moved."),
+  shots([["sb_studio","ניסים פותח","Nissim opens"],["sb_stairs","נוגה עולה במדרגות","Noga goes up the stairs"],["sb_cctv","מצלמת האבטחה","The security camera"],["sb_moti","מוטי מחכה לה","Moti waits for her"]]),
+  t("תמונה קל לתקן, ווידאו לוקח יותר זמן. הוויב נסגר כאן, והביצוע בא אחר כך.","An image is easy to fix, and video takes longer. The vibe is settled here, and the execution comes after."),
+  t("מסדרים את התמונות בשורה ומראים למישהו בלי להסביר. אם הוא מבין את הסיפור, ממשיכים.","Lay the images out in a row and show someone without explaining. If they get the story, go on."))
+ +lesson(8,t("מתמונה לווידאו","From image to video"),t("נותנים למחולל את פריים הפתיחה, ואומרים מה זז ומה נשאר במקום. כאן רק הפה של ניסים עובד.","We give the generator the opening frame, and say what moves and what stays put. Here only Nissim's mouth moves."),
+  `<div class="shots" style="--n:3">${pic(D+"learn/start_close.webp",t("התמונה שנכנסה","The image that went in"),t("התמונה שנכנסה","The image that went in"))}${vid(M+"learn_n9.mp4",D+"learn/start_close.webp","",  "הווידאו שיצא","The video that came out")}</div>`
+  +`<h3 class="tplh">${t("התבנית שלנו, למילוי","Our template, to fill in")}</h3><pre class="tpl" dir="ltr">${TPL}</pre><button class="go" data-tpl><u>${t("להעתיק את התבנית","Copy the template")}</u></button>`,
+  t("התמונה מחזיקה את המראה, אז הטקסט יכול להתרכז בפעולה אחת. גם מה שאסור כתוב, אחרת הAI ממציא.","The image holds the look, so the text can focus on one action. What's forbidden is written too, or the AI makes it up."),
+  t("פעולה אחת לכל קליפ. מייצרים שתי גרסאות לפחות, ולוקחים מכל אחת רק את השניות הטובות.","One action per clip. Make at least two versions, and take only the good seconds from each."))
+ +layer(5)+lesson(9,t("העריכה","The edit"),t("רוב הגרסאות נולדו כאן. אלה שלוש החלטות ששינו את הסרטון.","Most of the versions were born here. These three decisions changed the video."),
+  `<ol class="cuts">${[["הכותרת ירדה מהפתיחה","הסרטון מתחיל ישר בניסים מדבר. הוא ההוק, לא הכותרת.","The title left the opening","The video starts right on Nissim talking. He's the hook, not the title."],
+   ["השיא עלה משנייה 23 לשנייה 8","חיכינו איתו יותר מדי. עכשיו הוא מגיע מיד אחרי \"she was gone\".","The peak moved from second 23 to second 8","We held it too long. Now it lands right after \"she was gone\"."],
+   ["ניסים נכנס לריבוע","קודם הוא היה גדול והסיפור קטן. הפכנו, כדי שיראו את מה שהוא מספר.","Nissim moved into a small box","At first he was big and the story was small. We flipped it, so you see what he's telling."]].map(x=>`<li><h3>${t(x[0],x[2])}</h3><p class="dim">${t(x[1],x[3])}</p></li>`).join("")}</ol><button class="go" data-go="editing"><u>${t("לשיעור העריכה המלא","The full editing lesson")}</u></button>`,
+  t("בכל שוט שאלנו אם הוא עונה על הסיפור מהשלב הראשון. מה שלא, ירד, גם אם הוא היה יפה.","For every shot we asked whether it serves the story from step one. If not, it went, even when it was beautiful."),
+  t("צופים בלי סאונד, ואז רק מקשיבים. בכל סבב כותבים מה משנים ולמה, ומתקנים הכל ביחד.","Watch without sound, then only listen. Each round, write what changes and why, and fix it all together."))
+ +lesson(10,t("הסקיל","The skill"),t("בסוף אספנו את כל ההחלטות להוראות קבועות: איך ניסים נראה, איך הוא מדבר, איך פותחים ומה כבר פסלנו.","At the end we gathered every decision into standing instructions: how Nissim looks, how he talks, how we open and what we already rejected."),"",
+  t("זאת הלבנה. הסרטון הבא מתחיל מגרסה 42, ולא מאפס.","That's the brick. The next video starts from version 42, not from zero."),
+  t("בסוף העבודה מבקשים מהAI לסכם מה החלטתם ולמה. שומרים, ומצרפים לשיחה הבאה.","When you finish, ask the AI to sum up what you decided and why. Save it, and attach it to the next conversation."))
+ +topic(t("הכלים שעבדנו איתם","The tools we used"),t("הכלי יכול להתחלף. ההחלטות נשארות.","The tool can change. The decisions stay."),cols([
+  [t("תמונות","Images"),"ChatGPT · Gemini"],[t("וידאו","Video"),"Veo"],[t("קול","Voice"),"ElevenLabs"],[t("עריכה","Editing"),"Claude Code · ffmpeg"]]))}];
+const CUTS=[["v4",4,21.8,0,"תמונות ומוזיקה. עוד אין קריינות.","Pictures and music. No narration yet."],
+ ["v26",26,36.6,23.5,"נכנסו הקול, הכתוביות וכל הרעיונות. זאת הגרסה הארוכה ביותר מבין הארבע.","The voice, the captions and every idea went in. The longest of the four."],
+ ["v39",39,25.6,7.7,"קטע השירותים ירד, והשיא עבר לשנייה 8.","The toilets scene came out, and the peak moved to second 8."],
+ ["v42",42,20.5,7.6,"הסיפור נשאר רק על נוגה. מוטי חיכה לבדיחת הסיום.","The story stayed on Noga alone. Moti waited for the closing joke."]];
+const USED=[["use_talk",8,1.75,1.85,"הראיון עם נוגה","The interview with Noga"],["use_noga",8,2.2,2.33,"נוגה נבלעת בקהל","Noga disappears into the crowd"],["use_moti",10,1.4,2.6,"מוטי מחכה","Moti waits"]];
+EXTRA.push({id:"editing",of:"process",proc:1,img:"planet-process",name:()=>t("איך עורכים סרטון","How a video is edited"),
+ lead:()=>t("הסרטון של ניסים שוב, הפעם מחדר העריכה. אני צופה, מעיר ומחליט. הAI מרכיב מזה גרסה חדשה.","Nissim's video again, this time from the editing room. I watch, comment and decide. The AI builds a new version from that."),
+ body:()=>lesson(1,t("קודם הוא גדל, אחר כך הוא מתקצר","First it grows, then it gets shorter"),t("ארבע גרסאות של אותו סרטון. אורך הפס הוא אורך הסרטון, והנקודה האדומה היא השיא. באמצע הייתה גם גרסה של 48 שניות.","Four versions of the same video. The length of the strip is the length of the video, and the red dot is the peak. Along the way there was also a 48-second version."),
+  `<ol class="vers">${CUTS.map(c=>`<li><p><b>${t("גרסה","Version")} ${c[1]}</b> <span class="dim">${Math.round(c[2])} ${t("שניות","seconds")}</span></p><div style="width:${(c[2]/36.6*100).toFixed(1)}%${c[3]?`;--p:${(c[3]/c[2]*100).toFixed(1)}%`:""}"><img src="${D}learn/cut_${c[0]}.webp" alt="">${c[3]?"<i></i>":""}</div><p class="dim">${t(c[4],c[5])}</p></li>`).join("")}</ol>`,
+  t("בהתחלה מכניסים הכל, כדי לראות מה יש ביד. אחר כך כל שנייה צריכה להרוויח את המקום שלה.","At first everything goes in, so you can see what you have. After that, every second has to earn its place."),
+  t("שומרים כל גרסה עם מספר, ולידה שורה אחת: מה השתנה ולמה. ככה תמיד אפשר לחזור אחורה.","Save every version with a number, and one line next to it: what changed and why. That way you can always go back."))
+ +lesson(2,t("בוחרים שניות, לא קליפים","Choose seconds, not clips"),t("הAI נותן קליפ של 8 או 10 שניות. לסרטון נכנסות רק השניות שמסומנות.","The AI gives a clip of 8 or 10 seconds. Only the marked seconds go into the video."),
+  `<ol class="used">${USED.map(c=>`<li><p>${t(c[4],c[5])} <span class="dim">${c[3].toFixed(1)} ${t("מתוך","of")} ${c[1]} ${t("שניות","seconds")}</span></p><div style="--a:${(c[2]/c[1]*100).toFixed(1)}%;--w:${(c[3]/c[1]*100).toFixed(1)}%"><img src="${D}learn/${c[0]}.webp" alt=""><img src="${D}learn/${c[0]}.webp" alt=""><i></i></div></li>`).join("")}</ol>`,
+  t("קליפ לא חייב להיות מושלם. מספיק שיש בו שתי שניות טובות.","A clip doesn't have to be perfect. Two good seconds are enough."),
+  t("צופים בקליפ ורושמים מאיזו שנייה עד איזו שנייה הוא עובד. לAI כותבים בדיוק את זה: \"מהקליפ הזה, רק 2 עד 4\".","Watch the clip and write down from which second to which second it works. Then tell the AI exactly that: \"from this clip, only 2 to 4\"."))
+ +lesson(3,t("אותו משפט, שתי עריכות","Same sentence, two edits"),t("\"Twenty minutes later... she was gone.\" לחיצה פותחת עם סאונד. כדאי לשמוע את שתיהן.","\"Twenty minutes later... she was gone.\" Tap for sound. Worth hearing both."),
+  `<div class="shots" style="--n:2">${vid(M+"learn_cut26.mp4",D+"learn/cut26.webp","","גרסה 26. ניסים גדול, והסיפור קטן בצד","Version 26. Nissim is big, the story is small")}${vid(M+"learn_cut42.mp4",D+"learn/cut42.webp","","גרסה 42. הסיפור על כל המסך, וניסים בריבוע","Version 42. The story fills the screen, Nissim is in the box")}</div>
+   <p class="note"><span class="dim">${t("ההערה ששינתה את זה","The note that changed it")}</span>${t("\"צריך להיות הפוך, הצפרדע בריבוע\"","\"It should be the other way round, the frog in the box\"")}</p>`,
+  t("התמונה מתחלפת בדיוק על המילה Twenty. האוזן והעין מקבלות את הסיפור באותו רגע.","The picture changes exactly on the word Twenty. The ear and the eye get the story at the same moment."),
+  t("קודם מקשיבים לקריינות ומסמנים את המילים החשובות. עליהן מחליפים תמונה.","First listen to the narration and mark the important words. That's where the picture changes."))
+ +lesson(4,t("מה ירד, ולמה","What came out, and why"),t("כל אחד מהדברים האלה היה בסרטון. חלקם עבדו לבד, אבל לא עזרו לסיפור.","Every one of these was in the video. Some worked on their own, but didn't help the story."),
+  `<ol class="cuts out">${[["כותרת על הפתיחה","ההוק הוא ניסים והמקרה, לא כותרת.","A title over the opening","The hook is Nissim and the case, not a title."],
+   ["קטע השירותים","הוא סטה מהסיפור ועיכב את הדרך לשיא.","The toilets scene","It drifted from the story and slowed the way to the peak."],
+   ["ניסים על המסך כשהוא שותק","\"אם הצפרדע לא מדברת, לא צריך אותה בפריים.\"","Nissim on screen while he's silent","\"If the frog isn't talking, we don't need it in the frame.\""],
+   ["פתיחה שמסונכרנת לכל מילה","היא קפצה. העדפנו שתהיה חלקה, גם אם זה לא יושב מאה אחוז על הקול.","An opening synced to every word","It jumped. We preferred it smooth, even if it doesn't sit a hundred percent on the voice."],
+   ["הבדיחה של מוטי","ירדה בגרסה 39, וחזרה בגרסה 41 בצורה אחרת. פסילה היא לא תמיד לנצח.","Moti's joke","Out in version 39, back in version 41 in another form. A no isn't always forever."]].map(x=>`<li><h3><s>${t(x[0],x[2])}</s></h3><p class="dim">${t(x[1],x[3])}</p></li>`).join("")}</ol>`,
+  t("קל להוריד משהו חלש. הבחירה האמיתית היא להוריד משהו טוב שלא שייך.","It's easy to drop something weak. The real choice is dropping something good that doesn't belong."),
+  t("על כל קטע שואלים: אם הוא יורד, הסיפור עדיין מובן? אם כן, מנסים בלעדיו.","For every part, ask: if it goes, is the story still clear? If so, try without it."))
+ +lesson(5,t("הסדר שבו זה נבנה","The order it was built in"),t("ככה זה קרה באמת, כולל מה שהיינו משנים היום.","This is how it really happened, including what we would change today."),
+  `<ol class="order">${ORDER.map((x,i)=>`<li><b>${i+1}</b><span>${t(x[0],x[2])}<small>${t(x[1],x[3])}</small></span></li>`).join("")}</ol>`,
+  t("הכל נשען על הסיפור. קודם מוודאים שהוא מובן בתמונות, ורק אז מוסיפים שכבות.","Everything rests on the story. First make sure it works in pictures, and only then add layers."),
+  t("מתחילים מהקול. אצלנו הוא הגיע אחרי התמונות, והפה של ניסים לא התאים לו. בסרטון הבא כותבים ומקליטים קודם.","Start with the voice. Ours came after the pictures, and Nissim's mouth didn't match it. For the next video we write and record first."))
+ +lesson(6,t("איך כותבים הערה שעובדת","How to write a note that works"),t("\"זה לא עובד לי\" לא עוזר לAI. הערה טובה אומרת איפה, מה רואים, ולמה זה מפריע.","\"It doesn't work for me\" doesn't help the AI. A good note says where, what you see, and why it bothers you."),
+  `<pre class="tpl">${NOTE()}</pre><button class="go" data-tpl="note"><u>${t("להעתיק את התבנית","Copy the template")}</u></button>
+   <h3 class="tplh">${t("ולפני ששולחים","And before you send it")}</h3><ul class="chk">${[["צופים בלי סאונד. הסיפור מובן?","Watch without sound. Is the story clear?"],["מקשיבים בלי תמונה. יש רגע שקט מדי?","Listen without the picture. Is there a gap?"],["הכתוביות לא מכסות פה או פנים.","The captions don't cover a mouth or a face."],["הסאונד והתמונה נגמרים יחד.","Sound and picture end together."],["צופים בטלפון, לא רק במחשב.","Watch it on a phone, not only on a computer."]].map(x=>`<li>${t(x[0],x[1])}</li>`).join("")}</ul>`,
+  t("ה\"למה\" הוא מה שהופך תיקון אחד לכלל. את הסרטון הבא מתחילים כשהוא כבר כתוב.","The \"why\" is what turns one fix into a rule. The next video starts with it already written."),
+  t("אוספים את כל ההערות לגרסה אחת, ושולחים ביחד. ככה לא מתקנים דבר אחד ושוברים אחר.","Collect all the notes for one version, and send them together. That way you don't fix one thing and break another."))
+ +`<section class="lesson"><h2>${t("והתוצאה","And the result")}</h2><p class="sub">${t("גרסה 42.","Version 42.")}</p><div class="one">${v2("oy_frog","ניסים הקרפדה · מהדורת חדשות","Nissim the toad · the evening news")}</div></section>`});
+const NOTE=()=>t(`גרסה: [מספר]
+בשנייה: [מתי]
+מה רואים: [מה קורה שם עכשיו]
+למה זה מפריע: [מה זה עושה לסיפור]
+מה לשנות: [דבר אחד]
+מה לא לגעת בו: [מה כבר עובד]`,`VERSION: [number]
+AT SECOND: [when]
+WHAT I SEE: [what happens there now]
+WHY IT BOTHERS ME: [what it does to the story]
+WHAT TO CHANGE: [one thing]
+WHAT NOT TO TOUCH: [what already works]`);
+const ORDER=[["בוחרים רגעים","מכל קליפ לוקחים רק את החלק החזק.","Pick moments","Only the strong part of every clip."],
+ ["מחברים תמונות לפי הסיפור","בלי קול ובלי כתוביות. כל השוטים מקבלים מראה אחד.","Join pictures in story order","No voice, no captions. All the shots get one look."],
+ ["מוזיקה","היא קובעת את הקצב.","Music","It sets the pace."],
+ ["קול","ניסים מספר את כל הסיפור.","Voice","Nissim tells the whole story."],
+ ["כתוביות","לפי הקצב של המילים.","Captions","On the rhythm of the words."],
+ ["קיצור וגרפיקה","מורידים מה שמיותר, ומוסיפים את השפה של ערוץ הטלוויזיה.","Shortening and graphics","Drop what isn't needed, add the TV channel's language."],
+ ["סדר וקצב","מה יורד, ומתי מגיע השיא.","Order and pace","What comes out, and when the peak lands."]];
+EXTRA.push({id:"images",of:"process",proc:1,img:"planet-process",name:()=>t("איך מייצרים את הדימויים","How the images are made"),
+ lead:()=>t("מאחורי כל תמונה טובה יש סבב קצר: מבקשים, מסתכלים, אומרים כן או לא, ומתקנים. ככה הוא נראה אצלנו.","Behind every good image there is a short round: ask, look, say yes or no, and fix. This is how ours works."),
+ body:()=>lesson(1,t("מי עושה מה","Who does what"),t("הבחירה נשארת אצלי. השאר מתחלק בין הכלים.","The choice stays with me. The rest is split between the tools."),
+  `<dl class="who">${[["אני","הרעיון, הבחירה, ומה לא.","Me","The idea, the choice, and what not to do."],["Claude","כותב את הבקשות, בודק כל תמונה ומסכם מה למדנו.","Claude","Writes the requests, checks every image and sums up what we learned."],["דוט","סוכן שעובד בדפדפן: מדביק, מייצר, מוריד ומדווח.","Dot","An agent that works in the browser: pastes, generates, downloads and reports."],["מחוללי תמונות ווידאו","יוצרים את התמונה עצמה.","Image and video generators","Make the image itself."]].map(x=>`<div><dt>${t(x[0],x[2])}</dt><dd>${t(x[1],x[3])}</dd></div>`).join("")}</dl>`,
+  t("כשהתפקידים ברורים, הAI מביא אפשרויות ולא מחליט במקומכם.","When the roles are clear, the AI brings options and doesn't decide for you."),
+  t("לא צריך דוט. הוא רק חוסך את ההדבקה וההורדה. אותו סבב עובד ביד, עם צ'אט אחד שיוצר תמונות.","You don't need Dot. It only saves the pasting and downloading. The same round works by hand, with one chat that makes images."))
+ +lesson(2,t("סבב אחד, מההתחלה ועד הסוף","One round, start to finish"),t("כל סבב עונה על שאלה אחת.","Every round answers one question."),
+  `<ol class="order">${[["כותבים את כל הבקשות של הסבב","לכל תמונה תווית, כמו E1 ו־E2, כדי לדעת מה זה מה.","Write all the requests of the round","Every image gets a label, like E1 and E2, so you know which is which."],
+   ["צ'אט חדש לכל תמונה","ואותה תמונת רפרנס בכולם.","A new chat for every image","With the same reference image in all of them."],
+   ["שומרים לפי התווית","גם מה שנכשל נרשם.","Save by label","What failed gets written down too."],
+   ["בודקים","הפנים זהות? יש משהו שלא ביקשנו?","Check","Is the face the same? Is there something we didn't ask for?"],
+   ["כן או לא, ולמה","מהתשובות האלה נכתב הסבב הבא.","Yes or no, and why","The next round is written from these answers."]].map((x,i)=>`<li><b>${i+1}</b><span>${t(x[0],x[2])}<small>${t(x[1],x[3])}</small></span></li>`).join("")}</ol>`,
+  t("בצ'אט חדש הAI לא נגרר אחרי התמונה הקודמת. כל תמונה מתחילה מאותה נקודה, ואפשר להשוות.","In a new chat the AI isn't pulled by the previous image. Every image starts from the same point, so you can compare."),
+  t("גם סבב שנכשל הוא חלק מהדרך. בסבב הראשון שלנו ביקשנו 18 תמונות, והגיעו 3.","A failed round is part of the way too. In our first round we asked for 18 images, and got 3."))
+ +lesson(3,t("שלוש בקשות שאפשר להעתיק","Three requests you can copy"),t("ממלאים את מה שבסוגריים, ומצרפים תמונה איפה שצריך.","Fill in the brackets, and attach an image where needed."),
+  ASK.map((a,i)=>`<h3 class="tplh">${t(a[0],a[1])}</h3><pre class="tpl">${t(a[2],a[3])}</pre><button class="go" data-tpl="ask${i}"><u>${t("להעתיק","Copy")}</u></button>`).join(""),
+  t("כל בקשה עושה דבר אחד. ככה יודעים מה עבד ומה לא.","Every request does one thing. That way you know what worked and what didn't."),
+  t("מתחילים מהמראות, בוחרים אחד, ומבקשים ממנו דף דמות. את התיקונים עושים רק על תמונה שכבר בחרתם.","Start with the looks, choose one, and ask for a character sheet from it. Fix only an image you have already chosen."))
+ +lesson(4,t("מתקנים רק דבר אחד","Fix only one thing"),t("ניסים כבר ישב טוב באולפן. ביקשנו רק גבה אחת למעלה וחצי חיוך, וכל השאר נשאר במקום.","Nissim already sat well in the studio. We asked only for one raised eyebrow and a half smile, and everything else stayed in place."),
+  pair("brow",["מבט ישר","A straight look"],["גבה וחצי חיוך","An eyebrow and a half smile"])
+  +`<h3 class="rd">${t("ולפעמים הדבר האחד הוא המצלמה","And sometimes the one thing is the camera")}</h3>`+pair("stairs",["נראה שהיא יורדת","It looks like she's going down"],["המצלמה עברה למטה, והיא עולה","The camera moved down, and she's going up"])
+  +`<h3 class="rd">${t("גם מה שנפסל מלמד","A rejected one teaches too")}</h3><div class="shots" style="--n:2">${pic(D+"learn/fix_neck.webp",t("לניסים צמח צוואר","Nissim grew a neck"),`<b class="v">${t("לא","No")}</b> ${t("החיוך יצא, אבל לניסים צמח צוואר","The smile worked, but Nissim grew a neck")}`)}</div>`,
+  t("כשמבקשים הכל ביחד, משהו שכבר עבד נעלם. אצלנו נעלם חצי החיוך.","When you ask for everything at once, something that already worked disappears. For us it was the half smile."),
+  t("כותבים קודם מה לא משתנה, ורק אחר כך מה כן. כל טעות שחוזרת נכנסת לבקשה הבאה כמשפט קבוע.","First write what doesn't change, and only then what does. A mistake that repeats goes into the next request as a fixed sentence."))
+ +lesson(5,t("הבחירה מגלה את הסגנון","Choosing reveals the style"),t("התחלנו מסרט קולנוע חם. כמעט הכל נפסל. מה שנשאר נראה מוקלט, כמו קלטת ישנה.","We started from a warm cinema look. Almost all of it was rejected. What stayed looked recorded, like an old tape."),
+  votes([["look_film",2,"פילם חם","Warm film"],["look_kiosk",2,"ליד הקיוסק","By the kiosk"],["look_ink",3,"דיו, לקלפים","Ink, for cards"],["look_vhs",1,"קלטת וידאו","Video tape"]]),
+  t("לא היינו מגיעים לזה מראש. הסגנון יצא מתוך כל ה\"כן\" ביחד.","We wouldn't have got there in advance. The style came out of all the \"yes\" answers together."),
+  t("אחרי הסבב הראשון שמים את כל ה\"כן\" זה ליד זה ושואלים מה משותף להם. התשובה היא הכלל הראשון שלכם.","After the first round, put all the \"yes\" images side by side and ask what they share. The answer is your first rule."))});
+const ALL=[...WORLDS,...MOONS,...EXTRA];
 const OLD={big:"bigcom",how:"lecture",method:"lecture",album:"wartlv",contact:"career"};   // קישורים ישנים מהתיק החי
 
-/* קלף: נפתח עם התמונה, מסתובב לנתונים, ולחיצה הופכת אותו */
 const bar=(n,v,max)=>`<li><span>${n}</span><i><s style="width:${Math.round(v/max*100)}%"></s></i><b>${v}</b></li>`;
 const CHAR={
   hero:k=>{const c=HEROES[k],x=c[en?"en":"he"],n=en?["STR","DEX","CON","INT","WIS","CHA"]:["כוח","זריזות","חוסן","תבונה","חוכמה","כריזמה"];
@@ -412,43 +658,177 @@ function flip(kind,key){const c=CHAR[kind](key);
   show(`<button class="flip" style="--ink2:${c.ink};--ar:${c.ar};--w1:calc(${c.ar})" aria-label="${c.name}. ${t("לחיצה הופכת את הקלף","Tap to flip the card")}"><span class="in"><span class="face f">${c.f}</span><span class="face b${c.raw?" raw":""}">${c.b}</span></span></button><p class="tip">${t("לחיצה הופכת את הקלף","Tap to flip the card")}</p>`);
   const el=box.querySelector(".flip"); if(still)el.classList.add("on"); else setTimeout(()=>el.classList.add("on"),750)}
 const planet=w=>`${D}worlds/${w.img||"planet-"+(w.id==="career"?"contact":w.id)}.webp`;
-const globe=w=>{const m=MOONS.find(x=>x.of===w.id);return `<span class="orb"><img src="${planet(w)}" alt="">${m?`<span class="moon"><i><button data-go="${m.id}"><img src="${planet(m)}" alt=""><span class="ltr">${m.tag}</span></button></i></span>`:""}</span>`};
+const globe=w=>{const m=MOONS.find(x=>x.of===w.id);return `<span class="orb"><img src="${planet(w)}" alt="">${m?`<span class="moon"><i><button data-go="${m.id}" data-moon><span class="ph"><img src="${planet(m)}" alt=""><span class="mw"><video muted loop playsinline preload="none" data-src="${M}win/${m.id}.mp4"></video></span></span><span class="tg"><span class="ltr">${m.tag}</span><em> · ${t("להיכנס","Enter")}</em></span></button></i></span>`:""}</span>`};
 const insta=w=>w.ig?`<a class="ig ltr" href="https://www.instagram.com/${w.ig}/" target="_blank" rel="noopener" aria-label="${t("אינסטגרם","Instagram")} ${w.ig}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6"/></svg>@${w.ig}</a>`:"";
 const lang=()=>`<button data-lang lang="${t("en","he")}">${t("English","עברית")}</button>`;
 
 const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting})=>{if(isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.3});
+const arrow=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d>0?"M5 12h14M13 6l6 6-6 6":"M19 12H5M11 6l-6 6 6 6"}"/></svg>`;
+const ANG=[0,-56,-120,-178,-243,-301].map(d=>d*Math.PI/180), RAD=[.90,1.02,.74,.96,.82,1.08];   // לכל עולם מסלול משלו
+const DUST=Array.from({length:110},(_,i)=>{const f=k=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};return{a:f(1)*6.283,r:.50+f(2)*.68,v:.6+f(3)*.9,s:.6+f(4)*1.3}});
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const DAY=66;   // שניות לסיבוב שלם של היקום
+const WIN={bigcom:1,oyvey:1,mashpech:1,process:1,lecture:1};   // לעולמות האלה יש סרטון בחלון
+let home="bigcom",rot=null,goal=null,vel=0,raf=0,shown=-1,win=-1,hov=-1,hold=false,rest=0,grip=false,touched=false,dragged=false,mouse=false,gro=[],DIM={rx:1},EL=null,POS=[],mo=-1,mEl=null,mp=null,mt=0,auto=false;
+let wait=null;const roll=v=>v.play().catch(e=>{if(e.name==="NotAllowedError")wait=v});for(const e of["touchend","click"])addEventListener(e,()=>{const v=wait;wait=null;if(v)v.play().catch(()=>{})},{passive:true});   // סרטון שנחסם מתחיל בנגיעה הבאה
+const TOUR=matchMedia("(pointer:coarse)").matches&&!navigator.connection?.saveData;   // בטלפון: כל עולם שעובר מקדימה נפתח לבד
+const now=()=>performance.now();
+function system(){
+  EL=app.querySelector(".sys"); shown=win=hov=mo=fp=-1; SM=[]; mp=null; hold=grip=dragged=false; goal=null; vel=0; gro=WORLDS.map(()=>0);
+  const k=Math.max(0,WORLDS.findIndex(w=>w.id===home));
+  if(rot===null&&!still)goal=(rot=-ANG[k]+2.2)-2.2; else rot=-ANG[k];
+  rest=now()+(goal===null?2500:0);
+  EL.querySelectorAll(".world").forEach((n,i)=>{const id=WORLDS[i].id;n.firstElementChild.insertAdjacentHTML("beforeend",`<span class="lit"></span>`);if(id==="career"){n.querySelector(".orb>img").src=D+"worlds/contact-planet.webp";n.firstElementChild.insertAdjacentHTML("beforeend",`<span class="rk"><canvas class="fx" aria-hidden="true"></canvas><span class="rr"><img src="${D}worlds/rocket-a.webp" alt=""><img src="${D}worlds/rocket-b.webp" alt=""></span></span>`)}if(WIN[id])n.firstElementChild.insertAdjacentHTML("beforeend",`<span class="win"><video muted loop playsinline preload="none" data-src="${M}win/${id}.mp4"></video></span>`);});
+  /* הבחירה לפי העיגול שרואים, לא לפי הריבוע של התמונה. כך גם כוכב קטן ליד כוכב גדול נבחר */
+  EL.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||grip)return;mp=[e.clientX,e.clientY,e.target.closest(".nm")];look()});
+  EL.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){mp=null;look()}});
+  const f=app.querySelector(".focus");f.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hold=true});f.addEventListener("pointerleave",()=>hold=false);f.addEventListener("pointerdown",()=>rest=Math.max(rest,now()+3000));
+  f.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))hold=true});f.addEventListener("focusout",()=>hold=false);
+  let id=null,x0=0,lx=0,lt=0,v=0;
+  EL.addEventListener("pointerdown",e=>{mouse=e.pointerType==="mouse";if(e.button||id!==null)return;id=e.pointerId;x0=lx=e.clientX;lt=e.timeStamp;v=0;dragged=false;rest=now()+1500});
+  EL.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;
+    if(!dragged){if(Math.abs(e.clientX-x0)<7)return;dragged=grip=true;lx=e.clientX;lt=e.timeStamp;EL.setPointerCapture(id);EL.classList.add("drag");goal=null;vel=0;hov=-1;unmoon();open(-1);used()}
+    const dx=(e.clientX-lx)/(DIM.rx*1.1),dt=Math.max(1,e.timeStamp-lt);v=.7*dx/dt+.3*v;lx=e.clientX;lt=e.timeStamp;rot+=dx});
+  const up=e=>{if(e.pointerId!==id)return;id=null;grip=false;EL.classList.remove("drag");if(!dragged)return;if(e.timeStamp-lt>90)v=0;
+    /* אחרי החלקה: היקום נעצר על העולם הקרוב, והכוכב נפתח */
+    let r=rot+Math.max(-1.6,Math.min(1.6,v*230)),k=nearest(r),was=nearest(rot-(e.clientX-x0)/(DIM.rx*1.1));if(k===was&&Math.abs(e.clientX-x0)>45)k=beside(-Math.sign(e.clientX-x0),k);face(k);setTimeout(()=>dragged=false,60)};
+  EL.addEventListener("pointerup",up);EL.addEventListener("pointercancel",up);EL.addEventListener("dragstart",e=>e.preventDefault());
+  let acc=0,quiet=0;EL.addEventListener("wheel",e=>{const side=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(e.ctrlKey||!side&&document.documentElement.scrollHeight>innerHeight+4)return;e.preventDefault();
+    if(e.timeStamp<quiet)return;acc+=side?e.deltaX:e.deltaY;if(Math.abs(acc)>38){turn(Math.sign(acc));acc=0;quiet=e.timeStamp+420}},{passive:false});
+  place(); run(); ro.disconnect(); ro.observe(EL);
+}
+function pick(x,y,nm){if(nm)return WORLDS.findIndex(w=>w.id===nm.dataset.go);const b=EL.getBoundingClientRect();x-=b.left+b.width/2;y-=b.top;
+  return POS.reduce((k,p,i)=>Math.hypot(x-p.x,y-p.y)<p.r+(i===hov?8:4)&&(k<0||p.z>POS[k].z)?i:k,-1)}
+function look(){if(mo>=0||grip)return;const i=mp?pick(...mp):-1;if(i===hov)return;EL.style.cursor=i<0?"":"pointer";if(i<0){hov=-1;open(-1);rest=now()+700}else{hov=i;goal=null;open(i)}}
+function moon(b){if(mEl===b)return;unmoon();if(!b)return;const w=b.closest(".world"),c=b.querySelector(".ph").getBoundingClientRect(),cur=parseFloat(getComputedStyle(b).scale)||1,k=c.width/b.offsetWidth/cur,
+    A=w?EL.getBoundingClientRect():{top:0,bottom:innerHeight},T=Math.min(innerWidth*.46,(A.bottom-A.top)*.6,w?230:210),cl=(v,a,z)=>Math.max(a,Math.min(z,v)),x=c.left+c.width/2,y=c.top+c.height/2;
+  b.style.setProperty("--ms",(T/b.offsetWidth/k).toFixed(3));b.style.setProperty("--mz",(T/b.offsetWidth).toFixed(3));b.style.setProperty("--dx",((cl(x,T/2+10,innerWidth-T/2-10)-x)/k).toFixed(1)+"px");b.style.setProperty("--dy",((cl(y,A.top+T/2,A.bottom-T/2)-y)/k).toFixed(1)+"px");
+  mEl=b;b.closest(".moon").classList.add("on");const v=b.querySelector("video");if(!v.src)v.poster=(v.src=v.dataset.src).replace('.mp4','.webp');v.currentTime=0;if(!still)roll(v);
+  if(w){open(-1);hov=-1;goal=null;vel=0;mo=WORLDS.findIndex(x=>x.id===w.dataset.go);w.classList.add("mo");rest=now()+8000;used()}
+  clearTimeout(mt);if(!mouse&&!w)mt=setTimeout(unmoon,8000)}
+function unmoon(){const b=mEl;if(!b)return;mEl=null;mo=-1;clearTimeout(mt);b.closest(".moon").classList.remove("on");b.closest(".world")?.classList.remove("mo");const v=b.querySelector("video");setTimeout(()=>{if(mEl!==b)v.pause()},400);rest=Math.max(rest,now()+500)}
+const load=i=>{const v=EL.querySelectorAll(".world")[i].querySelector(".win video");if(v&&!v.src){v.preload="auto";v.poster=(v.src=v.dataset.src).replace('.mp4','.webp')}};
+function sky(W,H,rx,ry,cy,tilt,on){const c=EL.querySelector(".sky"),d=Math.min(2,devicePixelRatio||1),P=60,X=c.getContext("2d");if(c.width!==Math.round(W*d)||c.height!==Math.round((H+2*P)*d)){c.width=Math.round(W*d);c.height=Math.round((H+2*P)*d);c.style.height=H+2*P+"px"}
+  X.setTransform(d,0,0,d,W/2*d,P*d);X.clearRect(-W/2,-P,W,H+2*P);
+  RAD.forEach((R,i)=>{const G=X.createLinearGradient(0,cy-ry*R,0,cy+ry*R),hot=i===win||i===mo;G.addColorStop(0,`rgba(247,241,228,${hot?.3:.10})`);G.addColorStop(1,`rgba(247,241,228,${hot?.75:.34})`);X.strokeStyle=G;X.lineWidth=hot?1.6:1;X.beginPath();X.ellipse(0,cy,rx*R,ry*R,tilt,0,6.2832);X.stroke()});
+  for(const p of DUST){const a=p.a+rot*p.v,[x,y]=on(a,p.r),q=(Math.cos(a)+1)/2;X.fillStyle=`rgba(255,236,200,${(.12+.5*q).toFixed(2)})`;X.beginPath();X.arc(x,y,p.s*(.5+.8*q),0,6.2832);X.fill()}}
+const FLY=[[.47,.40,1],[.95,.95,.95],[.62,1.42,.8],[-.20,1.38,.66],[-1.02,.86,.66],[-1.34,-.10,.8],[-1.02,-.92,1],[-.30,-.80,1.1],[.08,-.18,1.06]],
+  T0=900,T1=3300,T2=1100,H0=Math.atan2(1.13,.87);   // הצתה, טיסה, מנוחה (אלפיות שנייה)
+let fp=-1,ft=0,SM=[],em=0;const FXI=["puff1","puff2","flame1","flame2"].map(n=>{const i=new Image;i.src=D+"worlds/fx-"+n+".webp";return i});
+function fly(){const c=WORLDS.findIndex(w=>w.id==="career"),k=EL.querySelector(".rr"),t=now(),dt=Math.min(120,t-ft);if(!k||still||t-ft<84)return;ft=t;   // 12 תמונות בשנייה, כמו סטופ מושן
+  if(win===c&&fp<0)fp=0;if(fp<0&&!SM.length)return;
+  let x=.47,y=.40,hd=H0,sc=1,fl=0,rate=0,sq=1;
+  if(fp>=0){fp+=dt;const u0=(fp-T0)/T1;
+    if(fp<T0){const m=fp/T0,j=m*m*.022;const e=Math.round(fp/84)%2?1:-1;x+=e*j*1.4;hd+=e*m*.07;sq=1-.24*Math.sin(Math.min(1,m*1.25)*Math.PI/2)+e*.03*m;fl=m*m*.8;rate=.006+.014*m}
+    else if(u0<1){let u=u0<.22?u0*u0*2.3:u0;u=u0<.22?u:.1113+(u0-.22)*(1-.1113)/.78;u=u>.86?.86+.14*(1-(1-(u-.86)/.14)**1.6):u;
+      const n=FLY.length,f=Math.min(u*n,n-.0001),q=Math.floor(f),w=f-q,G=o=>FLY[(q+o+n)%n],cr=(m,d1)=>{const[a,b,c,d]=[G(-1)[m],G(0)[m],G(1)[m],G(2)[m]];return d1?.5*((c-a)+2*(2*a-5*b+4*c-d)*w+3*(3*b-a-3*c+d)*w*w):.5*(2*b+(c-a)*w+(2*a-5*b+4*c-d)*w*w+(3*b-a-3*c+d)*w*w*w)};
+      x=cr(0);y=cr(1);sc=cr(2);hd=Math.atan2(cr(1,1),cr(0,1));hd+=.13*Math.sin(fp*.0125);sq=u0<.16?1.26-u0*1.4:1.04+.04*Math.sin(fp*.02);fl=u0>.9?(1-u0)*10*.9:1.1;rate=u0>.9?.014:.0115}
+    else{const m=(fp-T0-T1)/T2;sq=1-.26*Math.exp(-m*5)*Math.cos(m*17);if(m>1){fp=win===c?0:-1;sq=1}}
+    k.classList.toggle("b",fp>=0&&Math.floor(t/168)%2>0);const Q=Math.PI/2-H0;
+    k.style.transform=`translate(${((x-.47)/2.1*100).toFixed(2)}%,${(-(y-.40)/2.1*100).toFixed(2)}%) rotate(${(H0-hd+Q).toFixed(3)}rad) scale(${(sc/sq).toFixed(3)},${(sc*sq).toFixed(3)}) rotate(${(-Q).toFixed(3)}rad)`}
+  const cx=Math.cos(hd),sy=Math.sin(hd),nx=x-cx*.335*sc*sq,ny=y-sy*.335*sc*sq;
+  /* עשן: בהצתה ענן שמתפשט לצדדים, בטיסה שובל */
+  em+=dt*rate;while(em>1){em--;const g=fp<T0,a=Math.random()-.5,b=g?a*2.6:a*.5,v=g?.00050+Math.random()*.0004:.00016;SM.push({x:nx-cx*.10*sc,y:ny-sy*.10*sc,vx:-Math.cos(hd+b)*v,vy:-Math.sin(hd+b)*v,r:(g?.21:.15)*sc*(.8+Math.random()*.5),a:0,L:g?1300+Math.random()*700:900+Math.random()*500,o:Math.random()*6,k:Math.random()<.5?0:1})}
+  const V=EL.querySelector(".fx"),B=V.parentNode.offsetWidth,Z=2.4,N=Math.round(B*Z*Math.min(1.5,devicePixelRatio||1)),X=V.getContext("2d");if(V.width!==N)V.width=V.height=N;
+  const e=N/Z/2.1,M=q=>[N/2+q.x*e,N/2-q.y*e];X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,N,N);
+  SM=SM.filter(q=>(q.a+=dt)<q.L);for(const q of SM){q.x+=q.vx*dt;q.y+=q.vy*dt;const f=Math.exp(-dt/650);q.vx*=f;q.vy*=f;const u=q.a/q.L,s=q.r*(u<.35?.45+1.6*u:1.01+.5*(u-.35))*(u>.7?1-((u-.7)/.3)**2:1)*2.1*e,[X0,Y0]=M(q);if(s<1)continue;X.setTransform(1,0,0,1,X0,Y0);X.rotate(q.o+(Math.floor(q.a/168)%2?.16:-.16));X.drawImage(FXI[q.k],-s/2,-s/2,s,s)}
+  if(fl>.02&&fp>=0){const[X0,Y0]=M({x:nx,y:ny}),b=Math.floor(t/84),j=b%3/2,w=.80*Math.min(1.1,.35+fl*.75)*sc*e,l=w*(.92+.30*j);
+    X.setTransform(1,0,0,1,X0,Y0);X.rotate(Math.PI/2-hd+(j-.5)*.14);X.drawImage(FXI[2+b%2],-w/2,-w*.13,w,l)}}
+const nearest=r=>ANG.reduce((k,a,i)=>Math.abs(wrap(a+r))<Math.abs(wrap(ANG[k]+r))?i:k,0);
+const beside=(d,from)=>{let k=from,b=9;ANG.forEach((a,i)=>{if(i===from)return;let y=wrap(a-ANG[from])*d;if(y<=0)y+=2*Math.PI;if(y<b){b=y;k=i}});return k};
+function open(i){if(i===win)return;win=i;app.querySelectorAll(".world").forEach((n,k)=>{n.classList.toggle("open",k===i);const v=n.querySelector(".win video");if(!v)return;if(k===i){if(!v.src)v.poster=(v.src=v.dataset.src).replace('.mp4','.webp');v.currentTime=0;if(!still)roll(v)}else setTimeout(()=>{if(win!==k)v.pause()},400)})}
+function place(){
+  const el=EL;if(!el||!el.isConnected)return;
+  const W=el.clientWidth,H=el.clientHeight,wide=W>700,b=wide?Math.min(W*.30,H*.47):Math.min(W*.46,H*.43),rx=wide?Math.min(W*.5-b*.16,680):W*.52,ry=Math.min(rx*(wide?.27:.50),(H-b*.86)/2),cy=b*.30+ry+Math.max(0,H-b*.86-2*ry)*.45,tilt=wide?-.085:-.15,ct=Math.cos(tilt),st=Math.sin(tilt); DIM={rx};const SUN=b*(wide?.78:.84);
+  const top=nearest(rot),on=(a,R)=>{const u=rx*R*Math.sin(a),v=ry*R*Math.cos(a);return[u*ct-v*st,cy+u*st+v*ct]};
+  sky(W,H,rx,ry,cy,tilt,on);
+  [...el.querySelectorAll(".world")].forEach((n,i)=>{let a=wrap(ANG[i]+rot);a+=.16*Math.sin(a);
+    const g=gro[i],e=g*g*(3-2*g),z=Math.cos(a),me=i===mo,q=(z+1)/2,s0=.36+.64*q**1.3,s=s0+((wide?1.22:1.16)-s0)*e;
+    let [x,y]=on(a,RAD[i]);
+    const mx=W/2-b*.47,cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));x+=(cl(x,-mx,mx)-x)*e;y+=(cl(y,b*.52,H-b*.50)-y)*e;
+    const dx=-x,dy=cy-y,dl=Math.hypot(dx,dy)||1;const L=n.querySelector(".lit"),lk=Math.round((50+dx/dl*46)/3)*3+"% "+Math.round((50+dy/dl*46)/3)*3+"%";if(L.dataset.k!==lk){L.dataset.k=lk;L.style.setProperty("--l",lk)}
+    n.style.width=b+"px";n.style.transform=`translate(-50%,-50%) translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${s.toFixed(4)})`;n.style.zIndex=me?190:g>.02?150+Math.round(g*20):Math.round(50+z*49);POS[i]={x,y,r:b*s*.385,z:+n.style.zIndex};
+    n.style.filter=`brightness(${(Math.round((.86+.22*Math.max(q,e,me))*25)/25).toFixed(2)})`;n.style.setProperty("--g",e.toFixed(3));n.classList.toggle("front",i===top);n.classList.toggle("near",i===top||i===win||me);
+    const m=n.lastElementChild;m.style.transform=`translateX(-50%) scale(${(1/s).toFixed(3)})`;m.style.opacity=i===win||me?0:(z<0&&Math.abs(x)<SUN*.42+18?0:Math.min(1,Math.max(.0,(1-q)*14))).toFixed(2)});
+  const sun=el.querySelector(".sun"),S=SUN;sun.style.width=sun.style.height=S+"px";sun.style.zIndex=50;sun.style.transform=`translate(-50%,-50%) translate(0,${(cy-b*(wide?.20:.25)).toFixed(1)}px)`;fly();
+  const k=mo>=0?mo:win>=0?win:goal!==null?nearest(goal):top,key=mo>=0?"m"+mo:k;
+  if(key!==shown){shown=key;const p=WORLDS[k],w=mo>=0?MOONS.find(m=>m.of===p.id):p,box=app.querySelector(".focus>div");home=p.id;box.setAttribute("aria-live",auto?"off":win>=0||mo>=0||goal!==null?"polite":"off");box.innerHTML=`<div class="in"><h2>${title(w)}</h2><p>${w.line().replace(/\n/g," ")}</p><div class="act"><button class="enter" data-go="${w.id}">${mo>=0?t("להיכנס לירח","Enter this moon"):t("להיכנס לעולם","Enter this world")}</button>${insta(w)}</div></div>`}
+}
+function run(){cancelAnimationFrame(raf);let p=now();const f=n=>{if(!EL||!EL.isConnected){raf=0;return}const dt=Math.min(50,Math.max(0,n-p));p=n;
+    if(goal!==null){rot+=(goal-rot)*(still?1:1-Math.exp(-dt/210));if(Math.abs(goal-rot)<.004){rot=goal;goal=null;if(hov<0){open(nearest(rot));rest=now()+8000}}}
+    else if(!grip){const idle=now()>rest&&!hold&&hov<0;if(mo>=0&&!mouse&&idle)unmoon();
+      auto=TOUR&&!still&&idle&&mo<0&&!box.open;
+      if(auto){const c=nearest(rot),d=wrap(ANG[c]+rot);open(Math.abs(d)<.34?c:-1);if(d>.2)load(beside(-1,c))}
+      else if(win>=0&&idle)open(-1);
+      const go=!still&&idle&&mo<0&&(auto||win<0)&&!box.open;vel+=((go?2*Math.PI/(TOUR?54:DAY)/1000:0)-vel)*(1-Math.exp(-dt/(go?600:160)));rot+=vel*dt;if(win<0&&mp&&mo<0)look()}
+    gro=gro.map((g,i)=>{if(i===mo)return g;const to=i===win?1:0;return still?to:Math.abs(to-g)<.004?to:g+(to-g)*(1-Math.exp(-dt/130))});
+    place();raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function face(i){unmoon();auto=false;hov=-1;open(-1);goal=rot+wrap(-ANG[i]-rot);vel=0;used()}
+function turn(d){const c=nearest(goal===null?rot:goal);face(beside(d,c))}
+function used(){touched=true;app.querySelector(".hint")?.classList.add("off")}
+addEventListener("resize",()=>place());
+const ro=new ResizeObserver(()=>place());
+addEventListener("keydown",e=>{if(!app.classList.contains("home")||e.ctrlKey||e.altKey||e.metaKey)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();turn(d)}});
+const CHAP={mashpech:[["מה זה","What it is",[0,1]],["הDNA","The DNA",[2,3,4,5]],["מה מקבלים","What you get",[6,7,8]]],
+ odmasho:[["התוצאה","The result",[0]],["המחקר","The research",[2,3]],["ההחלטות","The decisions",[1,4,5,6]],["בשטח","Out there",[7]]],
+ lecture:[["העיקרון","The principle",[0,1]],["איך מתחילים","How to start",[2,3]],["איך ממשיכים","How to keep going",[4,5]]]};
 function render(){
   const id=location.hash.slice(1), w=ALL.find(w=>w.id===(OLD[id]||id)), i=WORLDS.indexOf(w);
   io.disconnect(); hush();
   document.documentElement.lang=t("he","en"); document.documentElement.dir=t("rtl","ltr");
-  const site=t("ליאור פלד · אומנות הספציפיות","Lior Peled · The Art of Specificity");
+  const site="Lior Peled · Portfolio";
   document.title=w?`${w.name()} · ${t("ליאור פלד","Lior Peled")}`:site;
-  app.className=w?"":"home";
-  if(!w)app.innerHTML=`<div class="bar"><span>${t("ליאור פלד","Lior Peled")}</span>${lang()}</div>
-    <div class="head"><h1>${t("אומנות <u>הספציפיות</u>","The Art of <u>Specificity</u>")}</h1><p class="def">${t("וייב קודינג","Vibe coding")}</p></div>
-    <div class="wall">${WORLDS.map(w=>`<div class="world" data-go="${w.id}">${globe(w)}<button class="label" data-go="${w.id}"><b>${w.name()}</b><span>${w.line()}</span></button>${insta(w)}${MOONS.filter(m=>m.of===w.id&&m.ig!==w.ig).map(insta).join("")}</div>`).join("")}</div>`;
+  app.className=w?"in":"home"; if(w){let p=w;while(p.of)p=ALL.find(x=>x.id===p.of);home=p.id}
+  if(!w)app.innerHTML=`<div class="bar">${lang()}</div>
+    <div class="head"><h1 lang="en" dir="ltr"><small>Lior Peled</small><img class="ttl" src="${D}worlds/title-en.webp" width="960" height="222" alt="Portfolio"></h1></div>
+    <div class="sys" role="group" aria-label="${t("מערכת העולמות","The worlds")}"><canvas class="sky" aria-hidden="true"></canvas><div class="sun"><img src="${D}worlds/sun.webp" alt="Vibe Coding"></div>${WORLDS.map(w=>`<div class="world" data-go="${w.id}">${globe(w)}<button class="nm" data-go="${w.id}">${w.name()}</button></div>`).join("")}</div>
+    <div class="focus"><button class="turn" data-turn="-1" aria-label="${t("העולם משמאל","World on the left")}">${arrow(-1)}</button><div aria-live="polite"></div><button class="turn" data-turn="1" aria-label="${t("העולם מימין","World on the right")}">${arrow(1)}</button></div>
+    <p class="hint${touched?" off":""}">${matchMedia("(pointer:coarse)").matches?t("נוגעים בכוכב והוא נפתח. נוגעים שוב ונכנסים","Tap a planet to open it. Tap again to enter"):t("עוברים עם העכבר על כוכב והוא נפתח","Hover over a planet to open it")}</p>`;
   else{const m=!!w.of, n=m?WORLDS.find(x=>x.id===w.of):WORLDS[(i+1)%WORLDS.length];
-    app.innerHTML=`<div class="bar"><button data-go="${m?n.id:""}">${m?t("חזרה אל ","Back to ")+n.name():t("חזרה לעולמות","Back to the worlds")}</button>${lang()}</div>
-    <div class="room">${globe(w)}<div><h1>${w.name()}</h1>${w.def?`<p class="def">${w.def()}</p>`:""}<p class="lead">${w.lead()}</p>${w.facts?`<p class="facts">${w.facts()}</p>`:""}${insta(w)}
-    ${w.body()}<button class="next" data-go="${n.id}" style="margin-top:34px"><img src="${planet(n)}" alt=""><span><span class="dim">${m?t("הירח שייך אליו","The moon belongs to it"):t("העולם הבא","Next world")}</span><b>${n.name()}</b></span></button></div></div>`}
+    app.innerHTML=`<div class="bar"><button class="back" data-go="">${arrow(en?-1:1)}${t("כל העולמות","All worlds")}</button>${m?`<button data-go="${n.id}">${n.name()}</button>`:""}${lang()}</div>
+    <div class="room">${globe(w)}<div><h1>${title(w)}</h1>${w.def?`<p class="def">${w.def()}</p>`:""}<p class="lead">${w.lead()}</p>${w.facts?`<p class="facts">${w.facts()}</p>`:""}${insta(w)}
+    ${w.body()}<button class="next" data-go="${n.id}" style="margin-top:34px"><img src="${planet(n)}" alt=""><span><span class="dim">${w.proc?t("כל התהליכים","All the processes"):m?t("הירח שייך אליו","The moon belongs to it"):t("העולם הבא","Next world")}</span><b>${n.name()}</b></span></button></div></div>`}
+  const S=[...app.querySelectorAll("section[data-nav]")],C=w&&CHAP[w.id];let nav=S.map(s=>s.dataset.nav);
+  if(C){const end=app.querySelector(".room>div>.next:last-child"),take=s=>{const a=[s];let n=s.nextElementSibling;while(n&&n!==end&&n.tagName!=="SECTION"){a.push(n);n=n.nextElementSibling}return a},G=S.map(take);
+    C.forEach(([a,b,ix])=>{const d=document.createElement("div");d.className="chap";d.innerHTML=`<p class="ch">${t(a,b)}</p>`;ix.forEach(k=>d.append(...G[k]));end.before(d)});nav=C.map(c=>t(c[0],c[1]))}
+  if(nav.length>2)(C?app.querySelector(".chap"):S[0]).insertAdjacentHTML("beforebegin",`<nav class="nav" aria-label="${t("מה יש כאן","What's here")}">${nav.map((s,k)=>`<button data-jump="${k}">${s}</button>`).join("")}</nav>`);
   app.querySelectorAll("video").forEach(v=>io.observe(v));
+  if(!w)system();
 }
 function hush(){song.pause();app.querySelectorAll(".songs .on").forEach(b=>{b.classList.remove("on");const s=b.querySelector("small");s.textContent=s.dataset.role||t("לנגן","Play")})}
 function show(html){box.innerHTML=`<button class="x" data-x>${t("לסגור","Close")}</button>${html}`;box.showModal()}
+let star=null,at="";
+addEventListener("pointerdown",e=>{mouse=e.pointerType==="mouse";if(mEl&&!mouse&&!e.target.closest("[data-moon],.focus"))unmoon()},true);
+app.addEventListener("pointerover",e=>{if(e.pointerType==="mouse"&&!grip){const b=e.target.closest("[data-moon]");if(b){mouse=true;moon(b)}}});
+app.addEventListener("pointerout",e=>{const b=e.target.closest("[data-moon]");if(b&&e.pointerType==="mouse"&&!b.contains(e.relatedTarget)&&!e.relatedTarget?.closest?.(".focus"))unmoon()});
 app.addEventListener("click",async e=>{
   const b=e.target.closest("a,button,.world"); if(!b||b.matches("a"))return; const d=b.dataset;
-  if("go" in d){location.hash=d.go;return}
+  if("lay" in d){pend=+d.lay;if(location.hash==="#making")toLay();else location.hash="making";return}
+  if(d.jump){app.querySelectorAll(app.querySelector(".chap")?".chap":"section[data-nav]")[d.jump].scrollIntoView({behavior:still?"instant":"smooth"});return}
+  if(d.turn){turn(+d.turn);return}
+  if("moon" in d){if(dragged)return;if(!mouse&&mEl!==b){moon(b);return}star=b.querySelector("img");location.hash=d.go;return}
+  const pl=b.closest(".sys .world");if(pl){if(dragged)return;const i=e.detail?pick(e.clientX,e.clientY,e.target.closest(".nm")):WORLDS.findIndex(w=>w.id===pl.dataset.go);if(i<0){unmoon();return}if(!mouse&&(i!==win||auto)){if(i===win){rest=now()+8000;auto=false}else face(i);return}star=EL.querySelectorAll(".world .orb>img")[i];location.hash=WORLDS[i].id;return}
+  if("go" in d){star=b.closest(".focus")?(mEl?mEl.querySelector("img"):EL.querySelector(`.world[data-go="${d.go}"] .orb>img`)):b.querySelector("img");location.hash=d.go;return}
   if("lang" in d){en=!en;try{localStorage.setItem("portfolio_lang",en?"en":"he")}catch{}render();return}
   if(d.full){hush();show(/\.mp4/.test(d.full)?`<video src="${d.full}" controls autoplay playsinline></video>`:`<img src="${d.full}" alt="">`);return}
   for(const k of ['hero','fighter','card'])if(d[k]){flip(k,d[k]);return}
   if(d.song){const on=b.classList.contains("on");hush();if(!on){song.src=d.song;song.play().catch(hush);b.classList.add("on");b.querySelector("small").textContent=t("מתנגן, לחיצה עוצרת","Playing, tap to stop")}return}
+  if("tpl" in d){try{await navigator.clipboard.writeText(copyText(d.tpl));b.textContent=t("הועתק","Copied")}catch{}return}
   if("copy" in d){try{await navigator.clipboard.writeText("liorpeled93@gmail.com");b.textContent=t("הועתק","Copied")}catch{}}
 });
 const shut=()=>{box.querySelector("video")?.pause();box.innerHTML="";if(box.open)box.close()};   // קודם עוצרים סאונד, אחר כך סוגרים
 box.addEventListener("click",e=>{const f=e.target.closest(".flip");if(f){f.classList.toggle("on");return}if(e.target===box||e.target.closest("[data-x]"))shut()});
 box.addEventListener("cancel",shut);box.addEventListener("close",()=>{if(!box.open)shut()});
 song.addEventListener("ended",hush);
-addEventListener("hashchange",()=>{shut();render();scrollTo(0,0)});
+addEventListener("hashchange",()=>{shut();const draw=()=>{mEl=null;render();scrollTo(0,0);toLay();grow()},old=star||app.querySelector(".room>.orb>img"),was=at;star=null;at=location.hash.slice(1);
+  const q=old&&old.isConnected&&old.getBoundingClientRect(),see=q&&q.bottom>0&&q.top<innerHeight;
+  if(!document.startViewTransition||still||document.hidden){draw();return}
+  if(see)old.style.viewTransitionName="star";let nw;
+  const tr=document.startViewTransition(()=>{if(see)old.style.viewTransitionName="";draw();nw=app.querySelector(".room>.orb>img")||app.querySelector(`.sys [data-go="${was}"] img`)||app.querySelector(`.sys [data-go="${home}"] img`);if(nw&&see)nw.style.viewTransitionName="star"});
+  tr.finished.finally(()=>{if(nw)nw.style.viewTransitionName=""});tr.ready.catch(()=>{})});at=location.hash.slice(1);
+let pend=0;function toLay(){if(!pend)return;const el=document.getElementById("lay"+pend);pend=0;el&&el.scrollIntoView({behavior:"instant"});grow()}
+function grow(){const L=[...document.querySelectorAll(".lay")],im=L.length&&document.querySelector(".room>.orb>img");if(!im)return;let k=5;L.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.55)k=i+1;else if(!i)k=5});const s=D+"learn/layer_"+k+".webp";if(im.getAttribute("src")!==s)im.src=s}
+addEventListener("scroll",grow,{passive:true});
 render();
 </script>
 </body>
